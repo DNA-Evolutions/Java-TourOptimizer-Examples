@@ -261,6 +261,15 @@ The example explicitly adds duplicates to demonstrate behavior:
 
 What the result shows for the node `Essen` is in the output section above.
 
+The output above comes from the core version the example uses. Newer core versions replace a node with an existing ID instead of ignoring it:
+
+- the existing node leaves its route and the plan, and its node connections are dropped; the new node brings its own connections, and without them it falls back to the backup distance calculation,
+- relations that pointed to the existing node now point to the new one,
+- the new node is inserted like any reassigned node, at its best position, not necessarily at the position of the existing node; if it fits nowhere, it is unassigned,
+- warning 5557 keeps its code, and its text ends with "Duplicate node replaced: Essen".
+
+A resource with an existing ID is still ignored, as above ("Duplicate res ignored: Jack").
+
 Production implication:
 - **IDs must be globally unique** across nodes/resources in a run.
 - When importing external plans, apply a deterministic ID strategy:
