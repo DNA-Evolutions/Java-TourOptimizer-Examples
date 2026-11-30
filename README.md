@@ -202,6 +202,26 @@ To use it in Eclipse:
 2. Click **Import...** and select `formatter/jopt-examples-formatter.xml` in the cloned repository.
 3. Check that `JOptExamples` is the active profile and click **Apply and Close**.
 
+### Eclipse: "Connection pool shut down" during Maven > Update Project
+
+With the Maven support of current Eclipse versions (m2e 2.x), the download
+of the JOpt core jar can fail with "Could not transfer artifact ...
+Connection pool shut down" (m2e issue
+https://github.com/eclipse-m2e/m2e-core/issues/1949). If this happens,
+switch Maven to the classic Wagon transport:
+
+- For all projects: add this line below -vmargs in eclipse.ini
+  (SpringToolsForEclipse.ini in Spring Tools) and restart Eclipse:
+
+      -Dmaven.resolver.transport=wagon
+
+- For this project only: create the file .mvn/maven.config in the project
+  folder with the same line.
+
+Then run Maven > Update Project (Alt+F5) with "Force Update of
+Snapshots/Releases" checked. The transports are described in
+https://maven.apache.org/guides/mini/guide-resolver-transport.html.
+
 ---
 
 ## Add JOpt as a Maven dependency

@@ -310,7 +310,7 @@ The example uses the public evaluation license `ExampleLicenseHelper.PUBLIC_JSON
 ## References
 
 ### REST TourOptimizer
-- [REST TourOptimizer documentation](https://www.dna-evolutions.com/docs/learn-and-explore/rest/rest-server-touroptimizer)
+- [REST TourOptimizer documentation](https://www.dna-evolutions.com/docs/touroptimizer/overview)
 - [Docker REST TourOptimizer repository](https://github.com/DNA-Evolutions/Docker-REST-TourOptimizer)
 - [Swagger / OpenAPI schema](https://swagger.dna-evolutions.com/v3/api-docs)
 

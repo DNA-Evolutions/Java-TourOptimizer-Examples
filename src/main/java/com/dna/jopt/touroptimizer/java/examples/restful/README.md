@@ -51,7 +51,7 @@ The JOpt.TourOptimizer REST server is a **reactive Spring WebFlux** application 
 docker run -d --rm --name jopt-touroptimizer \
   -p 8081:8081 \
   -e SPRING_PROFILES_ACTIVE=cors \
-  dnaevolutions/jopt_touroptimizer:latest
+  dnaevolutions/jopt_touroptimizer:2.1.0
 ```
 
 Once running, the Swagger UI is available at:
@@ -75,7 +75,7 @@ The JSON produced by the `createinput` examples in this package is directly comp
 > **Docker networking note:** If you run a REST client *inside* a sandbox container and the TourOptimizer REST server runs on your host, use `http://host.docker.internal:8081` — not `http://localhost:8081`.
 
 For full server documentation, deployment guides (Linux, Windows, macOS, Kubernetes, Terraform), and Fire & Forget mode, see:
-- [TourOptimizer REST Server docs](https://www.dna-evolutions.com/docs/learn-and-explore/rest/rest-server-touroptimizer)
+- [TourOptimizer REST Server docs](https://www.dna-evolutions.com/docs/touroptimizer/overview)
 - [Docker REST TourOptimizer repository](https://github.com/DNA-Evolutions/Docker-REST-TourOptimizer)
 
 ---
@@ -300,8 +300,8 @@ You will also need the TourOptimizer REST backend running (see [The REST server 
 ## Further documentation
 
 ### REST TourOptimizer
-- [TourOptimizer REST Server docs](https://www.dna-evolutions.com/docs/learn-and-explore/rest/rest-server-touroptimizer)
-- [REST Clients for TourOptimizer](https://www.dna-evolutions.com/docs/learn-and-explore/rest/rest_client_touroptimizer)
+- [TourOptimizer REST Server docs](https://www.dna-evolutions.com/docs/touroptimizer/overview)
+- [REST Clients for TourOptimizer](https://www.dna-evolutions.com/docs/touroptimizer/api-and-clients)
 - [Docker REST TourOptimizer repository](https://github.com/DNA-Evolutions/Docker-REST-TourOptimizer)
 - [Swagger / OpenAPI schema](https://swagger.dna-evolutions.com/v3/api-docs/OptimizeConfig)
 

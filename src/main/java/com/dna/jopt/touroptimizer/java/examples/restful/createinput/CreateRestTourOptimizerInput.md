@@ -257,7 +257,7 @@ The `WithoutSolution` example exposes `jsonFromOptimization(IOptimization opti)`
 ## References
 
 ### REST TourOptimizer
-- [REST TourOptimizer documentation](https://www.dna-evolutions.com/docs/learn-and-explore/rest/rest-server-touroptimizer)
+- [REST TourOptimizer documentation](https://www.dna-evolutions.com/docs/touroptimizer/overview)
 - [Docker REST TourOptimizer repository](https://github.com/DNA-Evolutions/Docker-REST-TourOptimizer)
 - [Swagger / OpenAPI schema](https://swagger.dna-evolutions.com/v3/api-docs)
 

@@ -9,7 +9,7 @@ pipelines:
             - docker
           script:
             - cd ./sandbox/java/
-            - myVersion=1.5 
+            - myVersion=1.6 
             - docker version
             - docker build -t dnaevolutions/jopt_example_server:${myVersion} .
             - docker tag dnaevolutions/jopt_example_server:${myVersion} dnaevolutions/jopt_example_server:latest
