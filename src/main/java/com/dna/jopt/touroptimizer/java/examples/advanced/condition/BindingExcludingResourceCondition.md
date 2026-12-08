@@ -200,7 +200,7 @@ Stuttgart, unpreferred for both resources, is still planned: it is on John's rou
 ```text
 RouteId                : 2
 Resource               : John
-2.0 Stuttgart / Geo  / Arrival: 06.03.2020 11:56:15 (Europe/Berlin) , Departure: 06.03.2020 12:16:15 (Europe/Berlin) / Duration: 20.0 [min] / Driving: 236.25 [min], 311.85 [km][ CONSTRAINTVIOLATION/BINDING_EXCLUDING_TYPE/RESOURCE_NOT_ALLOWED/MatchingExcludingResource Value: [ "John", "Jack" ] ]
+2.0 Stuttgart / Geo  / Arrival: 06.03.2020 11:56:15 (Europe/Berlin) , Departure: 06.03.2020 12:16:15 (Europe/Berlin) / Duration: 20.0 [min] / Driving: 236.25 [min], 311.85 [km][ CONSTRAINTVIOLATION/BINDING_EXCLUDING_TYPE/RESOURCE_NOT_ALLOWED/MatchingExcludingResource Value: [ "Jack", "John" ] ]
 ViolationSumary: NumViolations: 1,TYV: 1
 Cost TotalSum: 2689.028305914301,Cost Distance: 644.9767461920791,Cost RouteTime: 44.05155972222222,Cost UnPreferredRes: 2000.0
 ```
@@ -483,4 +483,4 @@ Run the `main(String[] args)` method of one of the four classes from your IDE. Y
 
 ---
 
-Added: 2026-02-17 (JOpt core 7.5.3-j17) | Last updated: 2026-10-23
+Added: 2026-02-17 (JOpt core 7.5.3-j17) | Last updated: 2026-12-08

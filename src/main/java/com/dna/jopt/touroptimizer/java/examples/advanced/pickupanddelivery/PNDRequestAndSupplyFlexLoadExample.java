@@ -281,10 +281,9 @@ public class PNDRequestAndSupplyFlexLoadExample extends Optimization {
    * @return the resource depot
    */
   private static IResourceDepot createResourceDepot() {
-    // Each good may fill all 15 units of the depot when it is alone on the truck; together they
-    // share the 15.
-    ILoadCapacity fridgeCapacity = new SimpleLoadCapacity("Fridge", 15, 0);
-    ILoadCapacity tvCapacity = new SimpleLoadCapacity("TV", 15, 0);
+    // At most 10 of each good, 15 in all: for example 10 Fridges and 5 TVs.
+    ILoadCapacity fridgeCapacity = new SimpleLoadCapacity("Fridge", 10, 0);
+    ILoadCapacity tvCapacity = new SimpleLoadCapacity("TV", 10, 0);
 
     IResourceDepot depot = new SimpleResourceDepot("JackTruckDepot", 15);
     depot.add(fridgeCapacity);

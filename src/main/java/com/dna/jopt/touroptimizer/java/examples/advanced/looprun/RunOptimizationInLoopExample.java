@@ -33,6 +33,7 @@ import javax.measure.quantity.Length;
 
 import com.dna.jopt.framework.body.IOptimization;
 import com.dna.jopt.framework.body.Optimization;
+import com.dna.jopt.framework.codedefinition.StatusCode;
 import com.dna.jopt.framework.exception.caught.InvalidLicenceException;
 import com.dna.jopt.framework.outcomewrapper.IOptimizationResult;
 import com.dna.jopt.member.unit.hours.IOpeningHours;
@@ -241,12 +242,17 @@ public class RunOptimizationInLoopExample extends Optimization {
     // Subscribe before the start: the subjects replay only a few past events.
     opti.getOptimizationEvents()
         .progressSubject()
+        .subscribe(p -> System.out.println(p.getProgressString()));
+    opti.getOptimizationEvents().warningSubject().subscribe(w -> System.out.println(w.toString()));
+    opti.getOptimizationEvents()
+        .statusSubject()
         .subscribe(
-            p -> {
-              System.out.println(p.getProgressString());
-              // Stage 2 is the genetic evolution stage. The code counts a loop each time the
-              // stage reports 99.0 percent.
-              if (p.getOptimizationStage() == 2 && p.getProgress() == 99.0) {
+            s -> {
+              System.out.println(s.toString());
+              // JOpt sends OPTIMIZATION_ALGO_REPDONE at the end of each repetition of an
+              // algorithm, with its title. Each one from GeneticEvolution ends a loop.
+              if (s.getCode() == StatusCode.OPTIMIZATION_ALGO_REPDONE
+                  && "GeneticEvolution".equals(s.getDescription())) {
                 int done = loopCount.incrementAndGet();
                 System.out.println("Done with loop: " + done + " of " + MAX_LOOP_COUNT_GE);
                 if (done == MAX_LOOP_COUNT_GE) {
@@ -256,8 +262,6 @@ public class RunOptimizationInLoopExample extends Optimization {
                 }
               }
             });
-    opti.getOptimizationEvents().warningSubject().subscribe(w -> System.out.println(w.toString()));
-    opti.getOptimizationEvents().statusSubject().subscribe(s -> System.out.println(s.toString()));
     opti.getOptimizationEvents().errorSubject().subscribe(e -> System.out.println(e.toString()));
   }
 

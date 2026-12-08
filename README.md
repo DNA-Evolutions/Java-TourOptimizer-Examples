@@ -258,7 +258,7 @@ See the [official Maven documentation](https://maven.apache.org/guides/introduct
 <dependency>
   <groupId>jopt</groupId>
   <artifactId>jopt.core.pg</artifactId>
-  <version>7.5.3-rc5-j17</version>
+  <version>7.5.3-rc10-j17</version>
   <classifier>shaded</classifier>
 </dependency>
 ```
@@ -280,7 +280,7 @@ See the [official Maven documentation](https://maven.apache.org/guides/introduct
 <dependency>
   <groupId>jopt</groupId>
   <artifactId>jopt.core.pg</artifactId>
-  <version>7.5.3-rc5-j17</version>
+  <version>7.5.3-rc10-j17</version>
   <classifier>javadoc</classifier>
 </dependency>
 ```
@@ -289,8 +289,8 @@ The JavaDocs are also available online as a [browsable reference](https://public
 
 ### Direct download
 
-- [Shaded JAR (7.5.3-rc5-j17)](https://repo.dna-evolutions.com/releases/jopt/jopt.core.pg/7.5.3-rc5-j17/jopt.core.pg-7.5.3-rc5-j17-shaded.jar)
-- [JavaDoc JAR (7.5.3-rc5-j17)](https://repo.dna-evolutions.com/releases/jopt/jopt.core.pg/7.5.3-rc5-j17/jopt.core.pg-7.5.3-rc5-j17-javadoc.jar)
+- [Shaded JAR (7.5.3-rc10-j17)](https://repo.dna-evolutions.com/releases/jopt/jopt.core.pg/7.5.3-rc10-j17/jopt.core.pg-7.5.3-rc10-j17-shaded.jar)
+- [JavaDoc JAR (7.5.3-rc10-j17)](https://repo.dna-evolutions.com/releases/jopt/jopt.core.pg/7.5.3-rc10-j17/jopt.core.pg-7.5.3-rc10-j17-javadoc.jar)
 - [All versions](https://repo.dna-evolutions.com/releases/jopt/jopt.core.pg/): one folder per version with its jars
 
 ### Snapshots (customers with a token)

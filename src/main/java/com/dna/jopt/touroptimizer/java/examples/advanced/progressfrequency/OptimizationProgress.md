@@ -146,16 +146,22 @@ In a test run with 1000 generations instead of 10000, the genetic evolution stag
 
 ### RequestOnProgressViaExternalTimeExample
 
-The timer printed `Requesting progress` every 500 milliseconds. The number of requests depends on the wall-clock time and can change between runs. During `SmartSimulatedAnnealingAlgo` and `GeneticEvolution`, most requests added a progress line whose percentage lies between the whole-percent lines of the stage, right after the request line or after one regular line. Whether a request adds a line, and its percentage, can change between runs.
+The timer printed `Requesting progress` every 500 milliseconds. The number of requests depends on the wall-clock time and can change between runs. During `SmartSimulatedAnnealingAlgo` and `GeneticEvolution`, most requests added a progress line whose percentage lies between the whole-percent lines of the stage, right after the request line or after one regular line. A request during `SmartConstructionAlgo` can add a line too. In a test run, the request line was followed by the regular line at 64.0 percent, then by this line, and then by the line at 65.0 percent:
 
-Requests outside these two stages added no progress line. In four test runs, the first request came before the construction stage started:
+```text
+PC 64.188, RE 1, AL SmartConstructionAlgo, JC 1202.945385568951, RC 2, EC 9, TC 11, TT[h] 17, TU[%] 17, TD[km] 1112.699,
+```
+
+Whether a request adds a line, and its percentage, can change between runs.
+
+Requests outside the three stages added no progress line. A request before the construction stage started added none:
 
 ```text
 Requesting progress
 StatusEvent(OPTIMIZATION_ALGO_STARTING, SmartConstructionAlgo)
 ```
 
-One or more requests came after the end of the construction stage and before the start of simulated annealing; their number depends on the wall-clock time as well.
+One or more requests came after the end of the construction stage and before the start of simulated annealing, and added no progress line either; their number depends on the wall-clock time as well.
 
 ### The routes
 
@@ -240,7 +246,7 @@ This example shows exactly that: it attaches a `Timer` that calls:
 every **500 ms**.
 
 ### What `requestProgress()` does (practical interpretation)
-`requestProgress()` asks the running stage to **publish a progress update**. In the runs of this page, only simulated annealing and genetic evolution published one; a request outside these two stages added no progress line.
+`requestProgress()` asks the running stage to **publish a progress update**. In the runs of this page, simulated annealing and genetic evolution published one, and the construction stage can publish one too; a request before the construction stage started, or between its end and the start of simulated annealing, added no progress line.
 It is not meant to "interrupt" the solver; it is meant to:
 - surface the most recent progress state,
 - without waiting for the next internally scheduled output boundary.
@@ -271,7 +277,7 @@ use the structured progress object:
 
 and implement policy-based logic there, rather than parsing the string output.
 
-(See also the pattern used in `RunOptimizationInLoopExample`, where progress stage and percentage are used to count loops.)
+(See also the pattern used in `RunOptimizationInLoopExample`, which counts loops with the status event `OPTIMIZATION_ALGO_REPDONE` of the genetic evolution stage instead of a progress percentage.)
 
 ## Performance and stability considerations
 
@@ -337,4 +343,4 @@ Run the `main(String[] args)` method of either class from your IDE, with the rep
 
 ---
 
-Added: 2026-02-17 (JOpt core 7.5.3-j17) | Last updated: 2026-10-23
+Added: 2026-02-17 (JOpt core 7.5.3-j17) | Last updated: 2026-12-08

@@ -34,6 +34,7 @@ import java.util.concurrent.TimeoutException;
 
 import com.dna.jopt.framework.body.IOptimization;
 import com.dna.jopt.framework.body.Optimization;
+import com.dna.jopt.framework.exception.caught.InvalidEntityException;
 import com.dna.jopt.framework.exception.caught.InvalidLicenceException;
 import com.dna.jopt.framework.outcomewrapper.IOptimizationResult;
 import com.dna.jopt.member.unit.hours.IWorkingHours;
@@ -241,11 +242,16 @@ public class CapacityCheckExample extends Optimization {
       // Wait for the result; without the wait the JVM would end before the run does.
       IOptimizationResult result = resultFuture.get(5, TimeUnit.MINUTES);
       System.out.println(result);
-    } catch (InterruptedException e) {
-      // JOpt rejects this input before the run, so the wait ends at once with this exception
-      // and no result. The first error event printed above names the cause.
+    } catch (ExecutionException e) {
+      if (!(e.getCause() instanceof InvalidEntityException)) {
+        throw e;
+      }
+      // JOpt rejects this input before the run, so the wait ends at once with an
+      // ExecutionException whose cause is an InvalidEntityException, and no result. The first
+      // error event printed above names the cause.
       System.out.println(
           "Input rejected, the run did not start: the first error event names the cause.");
+    } catch (InterruptedException e) {
       // Keep the interrupt status of the thread for its caller.
       Thread.currentThread().interrupt();
     }

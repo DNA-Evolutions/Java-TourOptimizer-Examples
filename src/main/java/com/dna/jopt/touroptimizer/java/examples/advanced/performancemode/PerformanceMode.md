@@ -124,13 +124,13 @@ With the public evaluation license, the class ended with exit code 1 after a few
   com.dna.jopt.framework.exception.caught.InvalidLicenceException: The provided license data is not valid or no license is available. Please provide a valid license.
   ```
 
-- **End of the run:** the wait in `startAndPresentResult` ends with this exception, and `main` ends with it:
+- **End of the run:** the wait in `startAndPresentResult` ends with an `ExecutionException` whose cause is the license error above, and `main` ends with it:
 
   ```text
-  Exception in thread "main" java.lang.InterruptedException
+  Exception in thread "main" java.util.concurrent.ExecutionException: com.dna.jopt.framework.exception.caught.InvalidLicenceException: The provided license data is not valid or no license is available. Please provide a valid license.
   ```
 
-  The license error above it is the cause. The run prints no result and no run time and writes no KML file.
+  The stack trace that follows has a `Caused by:` line with `InvalidLicenceException`. The run prints no result and no run time and writes no KML file.
 
 ### PerformanceModeBigOptiExample with a full license
 
@@ -336,4 +336,4 @@ This approach provides a pragmatic balance:
 
 ---
 
-Added: 2026-02-17 (JOpt core 7.5.3-j17) | Last updated: 2026-10-23
+Added: 2026-02-17 (JOpt core 7.5.3-j17) | Last updated: 2026-12-08

@@ -9,7 +9,7 @@ This example explains JOpt's **capacity plausibility check** and how to **deacti
 Before a run, JOpt divides the total visit duration of all nodes by the total length of the working hours of all resources. Only visit durations count: travel times and the maximal working time of a resource are not part of the quotient. At a quotient of 2.0 or more, the capacity check rejects the input:
 
 - The error event `ENTITY_CORRUPT_NOTENOUGHTWORKINGTIME` reports the rejection, with the quotient.
-- No run starts. The wait for the result ends at once with an `InterruptedException`, which the example catches: it prints one line, sets the interrupt status of the thread again and returns.
+- No run starts. The wait for the result ends at once with an `ExecutionException` whose cause is an `InvalidEntityException`. The example catches it, prints one line and returns. An `ExecutionException` with any other cause goes on to the caller.
 
 The warning with the code 5000 reports the quotient as well. It appears from a lower quotient on, so a tight input gets the warning without the rejection.
 
@@ -63,11 +63,16 @@ try {
   // Wait for the result; without the wait the JVM would end before the run does.
   IOptimizationResult result = resultFuture.get(5, TimeUnit.MINUTES);
   System.out.println(result);
-} catch (InterruptedException e) {
-  // JOpt rejects this input before the run, so the wait ends at once with this exception
-  // and no result. The first error event printed above names the cause.
+} catch (ExecutionException e) {
+  if (!(e.getCause() instanceof InvalidEntityException)) {
+    throw e;
+  }
+  // JOpt rejects this input before the run, so the wait ends at once with an
+  // ExecutionException whose cause is an InvalidEntityException, and no result. The first
+  // error event printed above names the cause.
   System.out.println(
       "Input rejected, the run did not start: the first error event names the cause.");
+} catch (InterruptedException e) {
   // Keep the interrupt status of the thread for its caller.
   Thread.currentThread().interrupt();
 }
@@ -107,9 +112,10 @@ ErrorEvent(ENTITY_CORRUPT_NOTENOUGHTWORKINGTIME, java.lang.IllegalStateException
 WarningEvent(WarningEvent(49991, The entity is not valid. Returning an empty result.), The provided entity is not valid and a correction attempt failed.)
 ```
 
-The JOpt logger then reports the rejection as an `InvalidEntityException` with its stack trace, at the levels FATAL and ERROR, and a second error event, `UNCAUGHT_EXCEPTION_IN_OPTIMIZATION`, follows. These lines belong to the rejection; the example itself does not fail. Its own line comes last:
+The JOpt logger then reports the rejection in one line at the level ERROR, without a stack trace. The line starts with the time of day, which the block below leaves out. This line belongs to the rejection; the example itself does not fail. Its own line comes last:
 
 ```text
+[main] ERROR DNA-JOpt - The provided entity after preparation is invalid.
 Input rejected, the run did not start: the first error event names the cause.
 ```
 
@@ -185,4 +191,4 @@ To see the run with the check off, set `DO_DEACTIVATE_CAPACITY_CHECK` to `true` 
 
 ---
 
-Added: 2026-02-17 (JOpt core 7.5.3-j17) | Last updated: 2026-10-23
+Added: 2026-02-17 (JOpt core 7.5.3-j17) | Last updated: 2026-12-08

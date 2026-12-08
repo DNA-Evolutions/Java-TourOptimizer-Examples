@@ -20,7 +20,7 @@ This is essential for:
   - `getResultEntity()`: the best solution so far, an `IEntity`.
 - **The best solution.** `ReadOutFullProgressExample` reads the cost (`getJoinedCost()`), the route count (`getRouteCount()`) and the element count (`getTotalRoutesOptimizableElementsCount()`) from the entity, and the transit, idle and productive time and the distance of all routes from `getJoinedDetailController()`.
 - **The helper class.** `ParsedProgress` gives the same values through its own getters and adds the flex time and the termination transit time. `ReadOutFullProgressWithUtilExample` prints them all.
-- **The construction stage.** While `SmartConstructionAlgo` runs, the time, the utilization and the distance print as 0 in both classes; the cost does not.
+- **The construction stage.** While `SmartConstructionAlgo` runs, `ReadOutFullProgressExample` prints the same cost, time, utilization and distance as in the later stages.
 
 ## Scenario
 
@@ -116,7 +116,7 @@ The times are `Duration` values and print in the ISO form, for example `PT1H40M`
 
 ## Output and what to look for
 
-Both classes print 100 progress lines per stage, the status events and the result. The progress lines and the routes were the same in four test runs.
+Both classes print 100 progress lines per stage, the status events and the result. The progress lines and the routes were the same in three test runs of each class.
 
 ### ReadOutFullProgressExample
 
@@ -124,14 +124,14 @@ The first line of each stage, with the status line before it:
 
 ```text
 StatusEvent(OPTIMIZATION_ALGO_STARTING, SmartConstructionAlgo)
-PC 0.0, ST 0, AL SmartConstructionAlgo, JC 262.55150148275936, RC 2, EC 5, TC 7, TT[h] 0, TU[%] 0, TD[km] 0.0
+PC 0.0, ST 0, AL SmartConstructionAlgo, JC 249.71761948307574, RC 2, EC 5, TC 7, TT[h] 4, TU[%] 36, TD[km] 227.05
 StatusEvent(OPTIMIZATION_ALGO_STARTING, SmartSimulatedAnnealingAlgo)
 PC 0.0, ST 1, AL SmartSimulatedAnnealingAlgo, JC 249.71761948307574, RC 2, EC 5, TC 7, TT[h] 4, TU[%] 36, TD[km] 227.05
 StatusEvent(OPTIMIZATION_ALGO_STARTING, GeneticEvolution)
 PC 0.0, ST 2, AL GeneticEvolution, JC 249.71761948307574, RC 2, EC 5, TC 7, TT[h] 4, TU[%] 36, TD[km] 227.05
 ```
 
-- During `SmartConstructionAlgo`, `TT[h]`, `TU[%]` and `TD[km]` stay at 0 while `JC` shows a cost.
+- During `SmartConstructionAlgo`, `JC`, `TT[h]`, `TU[%]` and `TD[km]` show the same values as in the later stages. In the runs, all 100 lines of the construction stage were the line above.
 - `RC 2`: Jack has two working days, so the solution has two routes. With five elements, `TC` is 7.
 - `TT[h] 4`: the route time of 272.01 minutes, in whole hours. `TU[%] 36`: 100 minutes of visits in 272.01 minutes. `TD[km] 227.05`: the route distance of the result.
 - The cost of 249.71761948307574 does not change during simulated annealing and genetic evolution.
@@ -324,4 +324,4 @@ Run the `main(String[] args)` method of either class from your IDE, with the rep
 
 ---
 
-Added: 2026-02-17 (JOpt core 7.5.3-j17) | Last updated: 2026-10-23
+Added: 2026-02-17 (JOpt core 7.5.3-j17) | Last updated: 2026-12-08

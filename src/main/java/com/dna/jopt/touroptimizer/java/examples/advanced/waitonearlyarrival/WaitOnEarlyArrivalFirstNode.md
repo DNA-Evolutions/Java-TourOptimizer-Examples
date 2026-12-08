@@ -104,10 +104,10 @@ The run prints the status and progress lines, then the result. The result was th
 - **Dueren, Koeln and Essen:** Jack arrives after 10:00, when they are open, so no setting acts on them.
 - **Wuppertal:** Jack arrives at 13:09:59, about 50 minutes before Wuppertal opens at 14:00, and starts at once. The result reports this as an EARLY violation with the early time in minutes.
 
-The violation summary and the cost of the route show the early start:
+The violation summary and the cost of the route show the early start. The summary counts the one violation under `TWV` and `EARLY` and gives its early time as `EARLYTIME`:
 
 ```text
-ViolationSumary: NumViolations: 1,EARLY: 1
+ViolationSumary: NumViolations: 1,TWV: 1,EARLY: 1,EARLYTIME: 0.8333333333333334
 Cost TotalSum: 283.65117253702726,Cost Distance: 239.12207926053716,Cost RouteTime: 33.42942222222222,Cost Early: 11.099671054267882
 ```
 
@@ -206,4 +206,4 @@ Run the `main(String[] args)` method of `WaitOnEarlyArrivalFirstNodeExample` fro
 
 ---
 
-Added: 2026-02-17 (JOpt core 7.5.3-j17) | Last updated: 2026-10-23
+Added: 2026-02-17 (JOpt core 7.5.3-j17) | Last updated: 2026-12-08

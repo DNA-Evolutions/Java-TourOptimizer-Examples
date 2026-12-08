@@ -91,7 +91,7 @@ In two test runs the core added the further elements to the custom solution and 
 StatusEvent(ADDITIONAL_ELEMENT, Adding additional elements to be reassigned to optimization. Reassigning Resources: JackNew, Jack)
 WarningEvent(WarningEvent(5557, The element is already present in the solution.), The element is already present in the solution. Duplicate res ignored: Jack)
 StatusEvent(ADDITIONAL_ELEMENT, Adding additional elements to be reassigned to optimization. Reassigning Nodes: Koeln2, Dueren2, Essen2, testPillarKoeln, Essen)
-WarningEvent(WarningEvent(5557, The element is already present in the solution.), The element is already present in the solution. Duplicate node ignored: Essen)
+WarningEvent(WarningEvent(5557, The element is already present in the solution.), The element is already present in the solution. Duplicate node replaced: Essen)
 ```
 
 The result plans Jack on May 6 with Dueren, Koeln, Nuernberg, Heilbronn and Stuttgart, and leaves his route of May 7 empty. The route of May 6 ends at 20:57:28, with 777.47 minutes of his 13 hours, without a violation. JackNew works on May 11; the route without the two lines of `Essen` and `Essen2`:
@@ -102,7 +102,7 @@ The result plans Jack on May 6 with Dueren, Koeln, Nuernberg, Heilbronn and Stut
 3.4 Dueren2 / Geo  / Arrival: 11.05.2020 12:45:05 (Europe/Berlin) , Departure: 11.05.2020 13:05:05 (Europe/Berlin) / Duration: 20.0 [min] / Driving: 61.46 [min], 81.12 [km]
 ```
 
-Between Koeln2 and Dueren2 JackNew visits `Essen` and `Essen2`, which share a place, so their order can change between runs: the first of the two is reached at 11:03:38, the second at 11:23:38. The node `Essen` is visited on May 11, without a violation, and no route of Jack has a node `Essen`, although the `Essen` of the custom solution is open only on May 6 and May 7. The pillar takes its whole window of 60 minutes; JackNew arrives early and waits 12.01 minutes.
+Between Koeln2 and Dueren2 JackNew visits `Essen` and `Essen2`, which share a place, so their order can change between runs: the first of the two is reached at 11:03:38, the second at 11:23:38. The node `Essen` is visited on May 11, without a violation, and no route of Jack has a node `Essen`: the second `Essen` replaced the node of the custom solution, and like Koeln2, Dueren2 and Essen2 it is open on May 10 and May 11 from 08:00 to 17:00. The pillar takes its whole window of 60 minutes; JackNew arrives early and waits 12.01 minutes.
 
 ## The solution architecture in JOpt (mental model)
 
@@ -256,19 +256,19 @@ This is the practical bridge between "I already have a plan" and "the world chan
 ### Duplicate IDs are reported (important!)
 The example explicitly adds duplicates to demonstrate behavior:
 
-- a node with an existing ID ("Essen") is reported with warning 5557, "Duplicate node ignored: Essen",
+- a node with an existing ID ("Essen") is reported with warning 5557, "Duplicate node replaced: Essen",
 - a resource with an existing ID ("Jack") is reported with warning 5557, "Duplicate res ignored: Jack".
 
 What the result shows for the node `Essen` is in the output section above.
 
-The output above comes from the core version the example uses. Newer core versions replace a node with an existing ID instead of ignoring it:
+A node with an existing ID replaces the node of the custom solution:
 
 - the existing node leaves its route and the plan, and its node connections are dropped; the new node brings its own connections, and without them it falls back to the backup distance calculation,
 - relations that pointed to the existing node now point to the new one,
 - the new node is inserted like any reassigned node, at its best position, not necessarily at the position of the existing node; if it fits nowhere, it is unassigned,
-- warning 5557 keeps its code, and its text ends with "Duplicate node replaced: Essen".
+- warning 5557 reports the replacement, and its text ends with "Duplicate node replaced: Essen".
 
-A resource with an existing ID is still ignored, as above ("Duplicate res ignored: Jack").
+A resource with an existing ID is ignored, as above ("Duplicate res ignored: Jack").
 
 Production implication:
 - **IDs must be globally unique** across nodes/resources in a run.
@@ -422,4 +422,4 @@ Run the `main(String[] args)` method of `CustomSolutionExample` or `CustomSoluti
 
 ---
 
-Added: 2026-02-17 (JOpt core 7.5.3-j17) | Last updated: 2026-10-23
+Added: 2026-02-17 (JOpt core 7.5.3-j17) | Last updated: 2026-12-08

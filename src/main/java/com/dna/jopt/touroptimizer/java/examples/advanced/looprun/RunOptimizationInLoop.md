@@ -1,6 +1,6 @@
 # Running the genetic evolution stage in a loop
 
-`RunOptimizationInLoopExample` runs the genetic evolution stage in continuous mode, in which the stage starts again after each loop, and ends it from its own code after three loops with `jumpToNextStage()`. The code counts the loops from the progress events. The page is for developers who decide in their own code when a stage of the run ends. It builds on the event API that [Recommended ways to run an optimization](../../basic/recommendedimplementation_02/RecommendedImplementation.md) describes.
+`RunOptimizationInLoopExample` runs the genetic evolution stage in continuous mode, in which the stage starts again after each loop, and ends it from its own code after three loops with `jumpToNextStage()`. The code counts the loops from the status events. The page is for developers who decide in their own code when a stage of the run ends. It builds on the event API that [Recommended ways to run an optimization](../../basic/recommendedimplementation_02/RecommendedImplementation.md) describes.
 
 ## What the example shows
 
@@ -13,7 +13,7 @@ In advanced scenarios you may want to run the optimizer in a **controlled loop**
 
 - **Start modes.** `setOptimizationAlgorithmStart(modeSA, modeGE)` takes a start mode for simulated annealing and one for the genetic evolution stage. A stage in `STATE_MODE_BATCH` runs for its number of iterations; a stage in `STATE_MODE_CONTINIOUS` runs until it is stopped. The example passes `STATE_MODE_BATCH` for simulated annealing and `STATE_MODE_CONTINIOUS` for the genetic evolution stage.
 - **One loop.** In continuous mode, `JOptExitCondition.JOptGenerationCount` does not end the genetic evolution stage. It sets the length of one loop: the stage runs that many generations and then starts again.
-- **The loop counter.** The progress subscription counts a loop each time an event of stage 2 reports 99.0 percent. Stage 2 is the genetic evolution stage: [Reading the full progress of a run](../readoutfullprogress/ReadOutFullProgress.md) prints the stage numbers of the same three stages, 0 for `SmartConstructionAlgo`, 1 for `SmartSimulatedAnnealingAlgo` and 2 for `GeneticEvolution`. In the runs of this class, the counter fired only on lines of `GeneticEvolution`.
+- **The loop counter.** The status subscription counts a loop each time a status event with the code `StatusCode.OPTIMIZATION_ALGO_REPDONE` and the description `GeneticEvolution` arrives. JOpt sends `OPTIMIZATION_ALGO_REPDONE` at the end of each repetition of an algorithm, and `getDescription()` returns the title of the algorithm. `GeneticEvolution` is the title of the genetic evolution stage, so the test on the description counts only the loops of that stage.
 - **The end of the stage.** After the third loop the code calls `jumpToNextStage()`, which ends the running stage. The genetic evolution stage is the last stage of this run, so the run then ends with its result. Without the call, the stage would run until it is stopped.
 
 ## Scenario
@@ -59,17 +59,22 @@ opti.setOptimizationAlgorithmStart(modeSA, modeGE);
 
 ### The loop counter
 
-The counter is an `AtomicInteger`, because the subscription is a lambda and cannot change a local `int`. The subscription prints each progress line and counts the loops:
+The counter is an `AtomicInteger`, because the subscription is a lambda and cannot change a local `int`. The progress subscription prints each progress line. The status subscription prints each status event and counts the loops:
 
 ```java
 opti.getOptimizationEvents()
     .progressSubject()
+    .subscribe(p -> System.out.println(p.getProgressString()));
+opti.getOptimizationEvents().warningSubject().subscribe(w -> System.out.println(w.toString()));
+opti.getOptimizationEvents()
+    .statusSubject()
     .subscribe(
-        p -> {
-          System.out.println(p.getProgressString());
-          // Stage 2 is the genetic evolution stage. The code counts a loop each time the
-          // stage reports 99.0 percent.
-          if (p.getOptimizationStage() == 2 && p.getProgress() == 99.0) {
+        s -> {
+          System.out.println(s.toString());
+          // JOpt sends OPTIMIZATION_ALGO_REPDONE at the end of each repetition of an
+          // algorithm, with its title. Each one from GeneticEvolution ends a loop.
+          if (s.getCode() == StatusCode.OPTIMIZATION_ALGO_REPDONE
+              && "GeneticEvolution".equals(s.getDescription())) {
             int done = loopCount.incrementAndGet();
             System.out.println("Done with loop: " + done + " of " + MAX_LOOP_COUNT_GE);
             if (done == MAX_LOOP_COUNT_GE) {
@@ -81,30 +86,28 @@ opti.getOptimizationEvents()
         });
 ```
 
-`MAX_LOOP_COUNT_GE` is 3. The test compares the progress with exactly 99.0; in the runs, the genetic evolution stage reported that value three times.
+`MAX_LOOP_COUNT_GE` is 3. In the runs, the genetic evolution stage sent `OPTIMIZATION_ALGO_REPDONE` three times, once at the end of each loop.
 
 ## Output and what to look for
 
-The progress lines were the same in four test runs. The construction and the simulated annealing stage ran once each, and the genetic evolution stage started three times. The cost of the best solution was 1189.6735989443173 in every progress line of the genetic evolution stage and in the result.
+The lines below were the same in four test runs, which took 8 to 15 seconds each. The construction and the simulated annealing stage ran once each, and the genetic evolution stage started three times. The cost of the best solution was 1189.6735989443173 in every progress line of the genetic evolution stage and in the result.
 
-The first loop reports its progress up to 98.0 percent. The second loop starts with a line at 99.0 percent, so the first count follows the second start of the stage:
-
-```text
-StatusEvent(OPTIMIZATION_ALGO_REPDONE, GeneticEvolution)
-StatusEvent(OPTIMIZATION_ALGO_STARTING, GeneticEvolution)
-PC 99.0, RE 1, AL GeneticEvolution, JC 1189.6735989443173, RC 2, EC 9, TC 11, TT[h] 16, TU[%] 17, TD[km] 1102.096,
-Done with loop: 1 of 3
-PC 0.0, RE 1, AL GeneticEvolution, JC 1189.6735989443173, RC 2, EC 9, TC 11, TT[h] 16, TU[%] 17, TD[km] 1102.096,
-```
-
-The second loop ends with a line at 99.0 percent and the second count. The third loop starts with a line at 100.0 percent and ends with the third count, after which the code ends the stage and the run finishes:
+Each loop reports its progress from 0.0 to 98.0 percent. Then the stage sends `OPTIMIZATION_ALGO_REPDONE`, the code counts the loop, and the next loop starts. The first loop ends with the first count:
 
 ```text
 PC 98.0, RE 1, AL GeneticEvolution, JC 1189.6735989443173, RC 2, EC 9, TC 11, TT[h] 16, TU[%] 17, TD[km] 1102.096,
-PC 99.0, RE 1, AL GeneticEvolution, JC 1189.6735989443173, RC 2, EC 9, TC 11, TT[h] 16, TU[%] 17, TD[km] 1102.096,
+StatusEvent(OPTIMIZATION_ALGO_REPDONE, GeneticEvolution)
+Done with loop: 1 of 3
+StatusEvent(OPTIMIZATION_ALGO_STARTING, GeneticEvolution)
+```
+
+The second loop ends the same way, with `Done with loop: 2 of 3`. The third loop ends with the third count, after which the code ends the stage and the run finishes:
+
+```text
+PC 98.0, RE 1, AL GeneticEvolution, JC 1189.6735989443173, RC 2, EC 9, TC 11, TT[h] 16, TU[%] 17, TD[km] 1102.096,
+StatusEvent(OPTIMIZATION_ALGO_REPDONE, GeneticEvolution)
 Done with loop: 3 of 3
 Max loop count reached. Stopping stage...
-StatusEvent(OPTIMIZATION_ALGO_REPDONE, GeneticEvolution)
 StatusEvent(OPTIMIZATION_DONE, Optimization done)
 ```
 
@@ -143,20 +146,18 @@ Once you have a loop boundary, you can:
 - stop early if improvement stalls,
 - implement escalation logic (e.g., enable AutoFilter, change weights, add more SA).
 
-## Understanding "stage" and "progress" in this example
+## Understanding the end of a loop in this example
 
-### `p.getProgress()`
-Progress is reported as a percentage-like number.  
+### `s.getCode()` and `s.getDescription()`
+A status event carries a code and a description.  
 The example uses:
-- `99.0` to detect "end of loop".
+- the code `StatusCode.OPTIMIZATION_ALGO_REPDONE` to detect "end of loop",
+- the description, the title of the algorithm, to count only the loops of `GeneticEvolution`.
 
 Important nuance:
-- This is an implementation coupling to the solver's progress reporting behavior.
-- It is intentionally simple; in the runs of this page, the first count came on the first line of the second loop (see "Output and what to look for").
-- For mission-critical systems, you may want to additionally guard against:
-  - repeated 99.0 events,
-  - stage transitions,
-  - or use a more explicit "loop end" indicator if your architecture provides one.
+- The progress value is no loop boundary: in the runs of this page, no loop of the genetic evolution stage reported more than 98.0 percent (see "Output and what to look for").
+- The test compares the title as a string. The progress lines show the title after `AL`; check it for the stage you control.
+- For mission-critical systems, you may want to additionally guard against stage transitions.
 
 ## Relationship to standard exit conditions
 
@@ -205,14 +206,14 @@ This is often effective when you want:
 ## Pitfalls and how to avoid them
 
 ### Pitfall 1: Using a fragile loop boundary signal
-The example uses `p.getOptimizationStage() == 2 && p.getProgress() == 99.0`.
+The example uses `s.getCode() == StatusCode.OPTIMIZATION_ALGO_REPDONE` and `"GeneticEvolution".equals(s.getDescription())`, not a progress value. A test on a fixed progress value, such as `p.getProgress() == 99.0`, depends on the values that the stage reports: in the runs of this page, no loop reported more than 98.0 percent.
 
-If you find in your environment that:
-- progress reports multiple times at 99.0,
+If you use a progress value as a signal anyway and find in your environment that:
+- progress reports the same value several times,
 - or progress granularity changes,
 then add a guard, for example:
 - remember last seen progress per stage,
-- increment only on transition into 99.0,
+- count only on the transition into the value,
 - or require a time delta.
 
 ### Pitfall 2: Stopping too early
@@ -224,15 +225,15 @@ Mitigation:
 - or allow fallback: if result quality is poor, run additional loops.
 
 ### Pitfall 3: Misinterpreting stages
-Stage numbering is framework-specific.  
-Do not hard-code stage indices without confirming which stage you are controlling in your integration.
+Stage numbers and titles are framework-specific.  
+Do not hard-code a stage index or title without confirming which stage you are controlling in your integration.
 
-In this example, stage `2` is explicitly commented as the genetic phase.
+In this example, the title `GeneticEvolution` names the genetic phase.
 
 ## Summary
 
-- The example shows how to run optimization in a controlled loop by using progress events (`progressSubject()`).
-- It counts "loops" of the genetic stage by watching for `p.getOptimizationStage() == 2` and `p.getProgress() == 99.0`.
+- The example shows how to run optimization in a controlled loop by using status events (`statusSubject()`).
+- It counts "loops" of the genetic stage by watching for `s.getCode() == StatusCode.OPTIMIZATION_ALGO_REPDONE` and the description `GeneticEvolution`.
 - After `MAX_LOOP_COUNT_GE` loops (3), it calls `jumpToNextStage()` to exit the stage, which in continuous mode would otherwise run until it is stopped.
 - This pattern is valuable for deterministic compute budgeting, stage-specific control, and adaptive optimization pipelines.
 
@@ -252,4 +253,4 @@ Run the `main(String[] args)` method of `RunOptimizationInLoopExample` from your
 
 ---
 
-Added: 2026-02-17 (JOpt core 7.5.3-j17) | Last updated: 2026-10-23
+Added: 2026-02-17 (JOpt core 7.5.3-j17) | Last updated: 2026-12-08
