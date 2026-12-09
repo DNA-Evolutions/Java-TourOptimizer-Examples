@@ -1,4 +1,4 @@
-FROM dnaevolutions/jopt_example_base_server:4.109.2
+FROM dnaevolutions/jopt_example_base_server:4.109.2-j25
 
 USER root
 # Copy entrypoint for pulling example from GitHub on start up
