@@ -46,8 +46,8 @@ import tech.units.indriya.quantity.Quantities;
  * <p>
  *
  * <ul>
- * <li>/api/optimize/config/runOnlyResult
- * <li>/api/optimize/config/run
+ * <li>POST /api/v1/runs (TourOptimizer 2.1.0)
+ * <li>POST /api/v1/jobs (TourOptimizer 2.1.0)
  * </ul>
  *
  * <p>

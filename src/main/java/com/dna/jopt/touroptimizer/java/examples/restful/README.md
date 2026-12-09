@@ -65,12 +65,12 @@ title="Swagger Endpoint UI" alt="Swagger Endpoint UI">
 
 *Swagger Endpoint UI — paste any JSON produced by the `createinput` examples here to run a manual test.*
 
-The JSON produced by the `createinput` examples in this package is directly compatible with the following REST endpoints:
+The JSON produced by the `createinput` examples in this package is a `RestOptimization` payload. TourOptimizer 2.1.0 accepts it at the following REST endpoints:
 
 | Endpoint | Description |
 |---|---|
-| `/api/optimize/config/run` | Start optimization and stream progress + result |
-| `/api/optimize/config/runOnlyResult` | Start optimization and return only the final result |
+| `POST /api/v1/runs` | Start a synchronous run and get a `runId`; `GET /api/v1/runs/{runId}/result` returns the result. The `timeOut` of the payload may not exceed `DNA_SYNC_RUN_TIME_MAX` (default `PT1H`). |
+| `POST /api/v1/jobs` | Queue a job and get a `jobId`; `GET /api/v1/jobs/{jobId}/result` returns the result. Needs the header `X-Tenant-Id` and a server with a database (`DNA_DATABASE_ACTIVE=true`). |
 
 > **Docker networking note:** If you run a REST client *inside* a sandbox container and the TourOptimizer REST server runs on your host, use `http://host.docker.internal:8081` — not `http://localhost:8081`.
 
@@ -88,7 +88,7 @@ If you want to run these examples in a **browser-based IDE** without any local J
 docker run -it -d --name jopt-java-sandbox \
   -p 127.0.0.1:8042:8080 \
   -v "$PWD/:/home/coder/project" \
-  dnaevolutions/jopt_example_server:latest
+  dnaevolutions/jopt_example_server:2.0-j25
 ```
 
 Open `http://localhost:8042` in your browser and log in with password `jopt`. The full repository is available inside the browser IDE — run any `*Example.java` with a `main(...)` method directly.
@@ -170,7 +170,7 @@ public static String jsonFromOptimization(IOptimization opti)
 
 The `timeOut` value is embedded in the JSON payload and is used by the REST server as the **maximum allowed optimization duration**.
 
-> **Warning:** Replace `"YOUR_JSON_LIC"` with a valid [JSON license key](https://www.dna-evolutions.com/docs/learn-and-explore/feature-guides/license). Without a valid license, the optimizer runs in limited/free mode (maximum 10 elements).
+> **Warning:** Replace `"YOUR_JSON_LIC"` with a valid [JSON license key](https://www.dna-evolutions.com/docs/learn-and-explore/feature-guides/license). The JSON carries the license as `extension.keySetting.jsonLicense`. The `createinput` examples put the signed public evaluation license there (20 elements, valid until 2028-12-31), read by `ExampleLicenseHelper.publicLicenseJSON()`. A TourOptimizer in trusted mode refuses a payload without a license with `403 LICENSE_MISSING`, unless the server has a default license (`DNA_DEFAULT_LIC`).
 
 ---
 
@@ -243,18 +243,19 @@ REST-compatible JSON string
 
 **Workflow A — Debug a REST scenario locally**
 1. Capture or generate the JSON payload (from `createinput` or Swagger UI).
-2. Run `ReadJsonConfigAndRunExample` with that JSON to reproduce locally.
+2. Run `ReadJsonConfigAndRunExample` with that JSON to reproduce locally. A payload for TourOptimizer 2.1.0 runs as it is: the core version of this branch reads the signed license in `extension.keySetting.jsonLicense`.
 3. Attach a debugger and step through the run.
 
 **Workflow B — Java pre-solver + REST refinement**
 1. Run `CreateRestTourOptimizerInputWithSolutionExample` to get a warm-start JSON.
-2. Submit the JSON to the REST server at `/api/optimize/config/run` with a longer timeout.
+2. Submit the JSON to the REST server at `POST /api/v1/jobs` with a longer timeout.
 3. Collect the improved result.
 
 **Workflow C — Manual Swagger testing**
 1. Run `CreateRestTourOptimizerInputWithoutSolutionExample` and copy the printed JSON.
 2. Open `http://localhost:8081/swagger-ui/index.html`.
-3. Paste the JSON into `/api/optimize/config/runOnlyResult` and execute.
+3. Paste the JSON into `POST /api/v1/runs` and execute.
+4. Enter the returned `runId` in `GET /api/v1/runs/{runId}/result` and execute.
 
 **Workflow D — Integration test fixture**
 1. Store the JSON from `JSONInputProvider` (or a custom payload) as a test resource file.
@@ -276,7 +277,7 @@ REST-compatible JSON string
 docker run -it -d --name jopt-java-sandbox \
   -p 127.0.0.1:8042:8080 \
   -v "$PWD/:/home/coder/project" \
-  dnaevolutions/jopt_example_server:latest
+  dnaevolutions/jopt_example_server:2.0-j25
 ```
 
 Open `http://localhost:8042` — password: `jopt`.

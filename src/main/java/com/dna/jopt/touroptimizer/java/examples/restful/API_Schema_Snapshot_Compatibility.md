@@ -11,10 +11,10 @@ The goal is to make it easy for developers and integrators to understand what th
 ## 1. What is in `schema.json`
 
 **Title:** DNA Evolutions - JOpt.TourOptimizer
-**Version:** 1.3.2
+**Version:** TourOptimizer 2.1.0 (Docker image `dnaevolutions/jopt_touroptimizer:2.1.0`)
 
 **Short description (from OpenAPI `info.description`):**
-This is DNA's JOpt.TourOptimizer service. A RESTful Spring Boot application using springdoc-openapi and OpenAPI 3. JOpt.TourOptimizer is a service that delivers route optimization and automatic scheduling features to be easily integrated into any third-party application. JOpt.TourOptimizer encapsulates all necessary...
+JOpt.TourOptimizer is DNA Evolutions' route optimization and scheduling engine for transportation, field service, and resource planning scenarios. This API is a reactive Spring WebFlux REST service with an OpenAPI 3 contract, designed for integration into third-party systems and for generating typed client SDKs directly from the schema...
 
 ### Standard OpenAPI sections
 - `info` -- service metadata (title, version, description)
@@ -115,6 +115,7 @@ Recommendation:
 `OptimizationOptions` is the portable way to carry runtime configuration inside the snapshot.
 
 ### Top-level properties in `OptimizationOptions`
+- `optimizationConvergenceOptions`
 - `optimizationSchemeOptions`
 - `properties`
 
@@ -138,21 +139,25 @@ Reference documentation for the property catalog:
 
 ## 6. Endpoints and where snapshots are used
 
-The schema defines **26** endpoints.
+The schema defines **31** paths with **32** operations. All paths start with `/api`.
 
-### Endpoint groups (by first path segment)
-- `api`: 25 endpoints
-- `healthStatus`: 1 endpoints
+### Endpoint groups (by path prefix)
+- `/api/v1/jobs`: 19 operations (jobs, stored in the database)
+- `/api/v1/runs`: 9 operations (synchronous runs)
+- `/api/v1/health`: 1 operation
+- `/api/routing`: 1 operation
+- `/api/geocode`: 1 operation
+- `/api/account`: 1 operation
 
 Common patterns:
 
 ### Pattern A: "Send snapshot, get result"
-- Client POSTs a `RestOptimization` snapshot to an optimize endpoint (for example `/api/optimize/run`).
+- Client POSTs a `RestOptimization` snapshot to `POST /api/v1/runs` (result from `GET /api/v1/runs/{runId}/result`) or to `POST /api/v1/jobs` (result from `GET /api/v1/jobs/{jobId}/result`).
 - Service returns a result payload (often includes a solution or result summary).
 
 ### Pattern B: "Persist snapshot, load later"
-- Client stores snapshots via database endpoints under `/api/db/...`.
-- Client retrieves stored snapshots later for review, comparison, or re-optimization.
+- Client stores snapshots as jobs: `POST /api/v1/jobs` stores and runs one, `POST /api/v1/jobs/import` stores a pre-computed result without a run.
+- Client retrieves stored snapshots later for review, comparison, or re-optimization: `GET /api/v1/jobs/{jobId}/result`, `GET /api/v1/jobs/{jobId}/export` (ZIP archive) and `POST /api/v1/jobs/search`.
 
 ### Pattern C: "Resume / continue"
 Because the schema is the snapshot contract, you can:
@@ -169,7 +174,7 @@ Your Spring application generates the OpenAPI schema using springdoc.
 ### Evidence from `pom.xml`
 The `pom.xml` includes:
 - `org.springdoc:springdoc-openapi-starter-webflux-ui`
-- version: 2.8.13
+- version: 3.1.1
 
 ### Typical springdoc endpoints
 In a standard springdoc setup, OpenAPI is served at:

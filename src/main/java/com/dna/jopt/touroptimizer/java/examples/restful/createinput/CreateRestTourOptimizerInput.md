@@ -188,12 +188,12 @@ The critical distinction is **when** `fromOptization(...)` is called:
 
 ## Compatible REST endpoints
 
-The JSON produced by both examples is accepted by the following JOpt.TourOptimizer REST endpoints:
+The JSON produced by both examples is a `RestOptimization` payload. JOpt.TourOptimizer 2.1.0 accepts it at the following REST endpoints:
 
 | Endpoint | Description |
 |---|---|
-| `/api/optimize/config/run` | Starts optimization and streams progress + final result |
-| `/api/optimize/config/runOnlyResult` | Starts optimization and returns only the final result |
+| `POST /api/v1/runs` | Starts a synchronous run and returns HTTP 202 with a `runId`. `GET /api/v1/runs/{runId}/result` returns the result. The `timeOut` of the payload may not exceed the server's limit for synchronous runs (`DNA_SYNC_RUN_TIME_MAX`, default `PT1H`). |
+| `POST /api/v1/jobs` | Queues a job and returns HTTP 202 with a `jobId`. `GET /api/v1/jobs/{jobId}/state` shows its state and `GET /api/v1/jobs/{jobId}/result` returns the result. Jobs need the header `X-Tenant-Id` and a server with a database (`DNA_DATABASE_ACTIVE=true`). |
 
 For production integrations, the recommended approach is to generate a typed client from the OpenAPI specification:
 
@@ -207,7 +207,7 @@ For production integrations, the recommended approach is to generate a typed cli
 
 `JSONConfig` carries the **REST-specific metadata** that the core library itself does not have. The two most important fields are:
 
-- **`keySetting`**: wraps your JSON license key via `OptimizationKeySetting.of(licenseKey)`. This is required for REST-server runs.
+- **`keySetting`**: wraps your JSON license key via `OptimizationKeySetting.of(licenseKey)`. The JSON carries it as `extension.keySetting.jsonLicense`; in the examples this is the signed public evaluation license as one JSON string. A TourOptimizer in trusted mode runs the payload with this license. Without one it uses the server's default license (`DNA_DEFAULT_LIC`) or refuses the request with `403 LICENSE_MISSING`. In auth mode TourOptimizer ignores it and uses the license of the tenant.
 - **`timeOut`**: passed to `JSONConfig.builder().timeOut(...)`. This duration controls the maximum time the REST server will spend optimizing. Choose a value appropriate for your scenario — the REST server honours this as a hard upper bound.
 
 ### License key
@@ -238,13 +238,14 @@ The `WithoutSolution` example exposes `jsonFromOptimization(IOptimization opti)`
 2. Call `jsonFromOptimization(myOpti)` (from `CreateRestTourOptimizerInputWithoutSolutionExample`).
 3. Copy the printed JSON.
 4. Open [https://touroptimizer.dna-evolutions.com](https://touroptimizer.dna-evolutions.com) or your local Swagger UI.
-5. Paste into `/api/optimize/config/runOnlyResult` and execute.
+5. Paste into `POST /api/v1/runs` and execute.
+6. Enter the returned `runId` in `GET /api/v1/runs/{runId}/result` and execute.
 
 ### Recipe B — Java pre-solver → REST refinement
 
 1. Run the optimization locally using `CreateRestTourOptimizerInputWithSolutionExample`.
 2. Capture the printed JSON (which contains the local solution).
-3. Submit to the REST server at `/api/optimize/config/run` with a longer timeout to continue improving.
+3. Submit to the REST server at `POST /api/v1/jobs` with a longer timeout to continue improving (or at `POST /api/v1/runs` while the timeout stays within the limit for synchronous runs).
 
 ### Recipe C — CI/CD integration test fixture
 
