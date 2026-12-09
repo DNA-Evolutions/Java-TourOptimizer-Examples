@@ -22,6 +22,7 @@ A Maven project with Java examples for JOpt.TourOptimizer by DNA Evolutions. JOp
 - [RESTful examples](#restful-examples)
 - [Feature selection guide](#feature-selection-guide)
 - [Getting started](#getting-started)
+- [Java 17 or Java 25](#java-17-or-java-25)
 - [Browser sandbox (Docker)](#browser-sandbox-docker)
 - [Clone and run locally](#clone-and-run-locally)
 - [Add JOpt as a Maven dependency](#add-jopt-as-a-maven-dependency)
@@ -139,11 +140,35 @@ Three ways to start:
 
 ---
 
+## Java 17 or Java 25
+
+The examples come in two branches. Pick the one that matches your JDK:
+
+| Branch | JOpt core | JDK | License in the examples |
+|---|---|---|---|
+| `master` | `7.5.3-rc10-j17` | 17 | the public evaluation license (up to 20 elements) |
+| `j25` | `8.0.0-rc4-j25` | 25 | the signed public evaluation license (up to 20 elements, valid until 2028-12-31) |
+
+The `j25` branch runs the JOpt 8.0 line: Java 25, Jackson 3 (`tools.jackson`) and signed licenses. To clone it:
+
+```bash
+git clone --branch j25 https://github.com/DNA-Evolutions/Java-TourOptimizer-Examples.git
+```
+
+The browser sandbox comes in both versions, see [Browser sandbox (Docker)](#browser-sandbox-docker).
+
+---
+
 ## Browser sandbox (Docker)
 
 The sandbox is a browser-based IDE ([code-server](https://github.com/cdr/code-server) / Visual Studio Code) with Java, Maven and the examples pre-installed. No local Java or IDE setup required.
 
-**Docker Hub:** [`dnaevolutions/jopt_example_server:latest`](https://hub.docker.com/r/dnaevolutions/jopt_example_server)
+**Docker Hub:** [`dnaevolutions/jopt_example_server`](https://hub.docker.com/r/dnaevolutions/jopt_example_server) in two versions:
+
+| Tag | Java | Branch it clones |
+|---|---|---|
+| `latest` (also `1.6`) | 17 | `master` |
+| `2.0-j25` | 25 | `j25` |
 
 Preview (click to enlarge):
 
@@ -159,6 +184,8 @@ docker run -it -d \
   -v "$PWD/:/home/coder/project" \
   dnaevolutions/jopt_example_server:latest
 ```
+
+For Java 25, use the tag `2.0-j25`.
 
 The `-v` flag mounts your current directory into the container so your changes survive restarts. On the first launch the examples are cloned automatically. On subsequent launches the existing files are preserved.
 
