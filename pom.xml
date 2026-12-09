@@ -14,13 +14,12 @@
 
 	<properties>
 	
-		<jopt.core.pg.version>7.5.3-rc10-j17</jopt.core.pg.version>
+		<jopt.core.pg.version>8.0.0-rc4-j25</jopt.core.pg.version>
 		<log4j-core.version>2.25.5</log4j-core.version>
 		<maven-compiler-plugin.version>3.13.0</maven-compiler-plugin.version>
 	
 		<project.build.sourceEncoding>cp1252</project.build.sourceEncoding>
-		<maven.compiler.target>17</maven.compiler.target>
-		<maven.compiler.source>17</maven.compiler.source>
+		<maven.compiler.release>25</maven.compiler.release>
 	</properties>
 
 	<developers>
@@ -91,8 +90,7 @@
 				<artifactId>maven-compiler-plugin</artifactId>
 				<version>${maven-compiler-plugin.version}</version>
 				<configuration>
-					<source>${maven.compiler.source}</source>
-					<target>${maven.compiler.target}</target>
+					<release>${maven.compiler.release}</release>
 				</configuration>
 			</plugin>
 		</plugins>

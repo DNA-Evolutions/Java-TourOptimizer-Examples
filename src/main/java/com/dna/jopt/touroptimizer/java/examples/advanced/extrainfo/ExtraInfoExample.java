@@ -50,7 +50,7 @@ import com.dna.jopt.member.unit.node.geo.TimeWindowGeoNode;
 import com.dna.jopt.member.unit.resource.CapacityResource;
 import com.dna.jopt.member.unit.resource.IResource;
 import com.dna.jopt.touroptimizer.java.examples.ExampleLicenseHelper;
-import com.fasterxml.jackson.core.JsonProcessingException;
+import tools.jackson.core.JacksonException;
 
 /**
  * Stores a Java object as a JSON string in the extra info of nodes and a resource, and reads it
@@ -133,9 +133,9 @@ public class ExtraInfoExample extends Optimization {
    * Adds Koeln and Essen, each with a NodeExtraInfo as a JSON string in its extra info.
    *
    * @param opti the optimization
-   * @throws JsonProcessingException if an extra info object cannot be written as JSON
+   * @throws JacksonException if an extra info object cannot be written as JSON
    */
-  private static void addNodes(IOptimization opti) throws JsonProcessingException {
+  private static void addNodes(IOptimization opti) throws JacksonException {
     List<IOpeningHours> openingHours = new ArrayList<>();
     openingHours.add(
         new OpeningHours(
@@ -170,9 +170,9 @@ public class ExtraInfoExample extends Optimization {
    * Adds Jack, who starts in Aachen, with a ResourceExtraInfo as a JSON string in his extra info.
    *
    * @param opti the optimization
-   * @throws JsonProcessingException if an extra info object cannot be written as JSON
+   * @throws JacksonException if an extra info object cannot be written as JSON
    */
-  private static void addResources(IOptimization opti) throws JsonProcessingException {
+  private static void addResources(IOptimization opti) throws JacksonException {
     List<IWorkingHours> workingHours = new ArrayList<>();
     workingHours.add(
         new WorkingHours(
@@ -236,9 +236,9 @@ public class ExtraInfoExample extends Optimization {
    * NodeExtraInfo and ResourceExtraInfo objects and prints them.
    *
    * @param result the result of the run
-   * @throws JsonProcessingException if an extra info string cannot be read as JSON
+   * @throws JacksonException if an extra info string cannot be read as JSON
    */
-  private static void printExtraInfo(IOptimizationResult result) throws JsonProcessingException {
+  private static void printExtraInfo(IOptimizationResult result) throws JacksonException {
     // The elements come from the routes: a node that is on no route is not read back here.
     List<IOptimizationElement> elements =
         result.getRoutes().stream()

@@ -29,8 +29,8 @@ import com.dna.jopt.config.types.RestOptimization;
 import com.dna.jopt.framework.body.IOptimization;
 import com.dna.jopt.framework.exception.caught.InvalidLicenceException;
 import com.dna.jopt.touroptimizer.java.examples.ExampleLicenseHelper;
-import com.fasterxml.jackson.core.type.TypeReference;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.core.type.TypeReference;
+import tools.jackson.databind.ObjectMapper;
 
 /**
  * The Class ReadJsonConfigAndRunExample. Reads REST-input for the

@@ -1,0 +1,20 @@
+{
+  "scheme": "jopt-ed25519-v1",
+  "keyId": "dna-2026-1",
+  "version": "1.0",
+  "identifier": "jopt-public-evaluation-2028",
+  "description": "Public evaluation license for the JOpt examples, sandboxes and REST clients. Up to 20 elements, valid until 2028-12-31.",
+  "contact": "DNA Evolutions GmbH - JOpt public evaluation",
+  "modules": [
+    {
+      "type": "dueDate",
+      "creation": "2026-12-08",
+      "due": "2028-12-31"
+    },
+    {
+      "type": "numElements",
+      "max": 20
+    }
+  ],
+  "signature": "wgNJd0mAZFOpo4Dr0O22jIUuV4BzAknPb2tG75EkWITu_U1cht5dxOkWepiNfyf0eu1VwlZvCNr0eZMg5OS_Cw"
+}

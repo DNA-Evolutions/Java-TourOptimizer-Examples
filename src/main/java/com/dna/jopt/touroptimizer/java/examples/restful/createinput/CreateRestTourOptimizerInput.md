@@ -59,7 +59,7 @@ The key utility method is reusable and can be dropped into any project that need
 public static String jsonFromOptimization(IOptimization opti)
         throws IOException, ConvertException, SerializationException {
 
-    String licenseKey = ExampleLicenseHelper.PUBLIC_JSON_LICENSE; // Replace by your license key
+    String licenseKey = ExampleLicenseHelper.publicLicenseJSON(); // Replace by your license key
 
     Duration timeOut = Duration.ofMinutes(10);
 
@@ -76,7 +76,7 @@ The `timeOut` value serves a dual purpose:
 - It limits the serialization process on the Java side.
 - It is embedded in the JSON payload and used by the REST server as the **maximum allowed optimization duration**.
 
-> **Note:** The example uses the public evaluation license `ExampleLicenseHelper.PUBLIC_JSON_LICENSE` (up to 20 elements). Replace it with your own [JSON license key](https://www.dna-evolutions.com/docs/learn-and-explore/feature-guides/license) for larger problems.
+> **Note:** The example uses the signed public evaluation license that `ExampleLicenseHelper.publicLicenseJSON()` reads from the class path (up to 20 elements, valid until 2028-12-31). Replace it with your own [JSON license key](https://www.dna-evolutions.com/docs/learn-and-explore/feature-guides/license) for larger problems.
 
 ---
 
@@ -212,7 +212,7 @@ For production integrations, the recommended approach is to generate a typed cli
 
 ### License key
 
-The examples reference `ExampleLicenseHelper.PUBLIC_JSON_LICENSE` as a placeholder. In production:
+The examples reference `ExampleLicenseHelper.publicLicenseJSON()` as a placeholder. In production:
 
 - Replace this with your own [JSON license key](https://www.dna-evolutions.com/docs/learn-and-explore/feature-guides/license).
 - Never hardcode keys in shared repositories. Use environment variables or a secrets manager.

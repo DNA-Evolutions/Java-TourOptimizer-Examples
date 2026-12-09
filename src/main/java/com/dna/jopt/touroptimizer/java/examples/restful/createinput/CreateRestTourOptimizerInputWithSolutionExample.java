@@ -134,7 +134,7 @@ public class CreateRestTourOptimizerInputWithSolutionExample {
 	 * as a starting point for further optimization
 	 */
 
-	String licenseKey = ExampleLicenseHelper.PUBLIC_JSON_LICENSE; // Your license key
+	String licenseKey = ExampleLicenseHelper.publicLicenseJSON(); // Your license key
 
 	Duration timeOut = Duration.ofMinutes(10);
 

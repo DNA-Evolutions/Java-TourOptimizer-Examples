@@ -22,6 +22,7 @@ A Maven project with Java examples for JOpt.TourOptimizer by DNA Evolutions. JOp
 - [RESTful examples](#restful-examples)
 - [Feature selection guide](#feature-selection-guide)
 - [Getting started](#getting-started)
+- [Java 17 or Java 25](#java-17-or-java-25)
 - [Browser sandbox (Docker)](#browser-sandbox-docker)
 - [Clone and run locally](#clone-and-run-locally)
 - [Add JOpt as a Maven dependency](#add-jopt-as-a-maven-dependency)
@@ -139,11 +140,35 @@ Three ways to start:
 
 ---
 
+## Java 17 or Java 25
+
+The examples come in two branches. Pick the one that matches your JDK:
+
+| Branch | JOpt core | JDK | License in the examples |
+|---|---|---|---|
+| `master` | `7.5.3-rc10-j17` | 17 | the public evaluation license (up to 20 elements) |
+| `j25` | `8.0.0-rc4-j25` | 25 | the signed public evaluation license (up to 20 elements, valid until 2028-12-31) |
+
+The `j25` branch runs the JOpt 8.0 line: Java 25, Jackson 3 (`tools.jackson`) and signed licenses. To clone it:
+
+```bash
+git clone --branch j25 https://github.com/DNA-Evolutions/Java-TourOptimizer-Examples.git
+```
+
+The browser sandbox comes in both versions, see [Browser sandbox (Docker)](#browser-sandbox-docker).
+
+---
+
 ## Browser sandbox (Docker)
 
 The sandbox is a browser-based IDE ([code-server](https://github.com/cdr/code-server) / Visual Studio Code) with Java, Maven and the examples pre-installed. No local Java or IDE setup required.
 
-**Docker Hub:** [`dnaevolutions/jopt_example_server:latest`](https://hub.docker.com/r/dnaevolutions/jopt_example_server)
+**Docker Hub:** [`dnaevolutions/jopt_example_server`](https://hub.docker.com/r/dnaevolutions/jopt_example_server) in two versions:
+
+| Tag | Java | Branch it clones |
+|---|---|---|
+| `2.0-j25` | 25 | `j25` |
+| `latest` (also `1.6`) | 17 | `master` |
 
 Preview (click to enlarge):
 
@@ -157,10 +182,12 @@ docker run -it -d \
   --name jopt-examples \
   -p 127.0.0.1:8042:8080 \
   -v "$PWD/:/home/coder/project" \
-  dnaevolutions/jopt_example_server:latest
+  dnaevolutions/jopt_example_server:2.0-j25
 ```
 
-The `-v` flag mounts your current directory into the container so your changes survive restarts. On the first launch the examples are cloned automatically. On subsequent launches the existing files are preserved.
+For Java 17, use the tag `latest`.
+
+The `-v` flag mounts your current directory into the container so your changes survive restarts. On the first launch the examples (branch `j25`) are cloned automatically. On subsequent launches the existing files are preserved.
 
 ### Open the sandbox
 
@@ -181,14 +208,14 @@ For additional sandbox variants (REST client sandbox, Python sandbox, C# sandbox
 ### Steps
 
 ```bash
-git clone https://github.com/DNA-Evolutions/Java-TourOptimizer-Examples.git
+git clone --branch j25 https://github.com/DNA-Evolutions/Java-TourOptimizer-Examples.git
 ```
 
 Import the project as a Maven project in your IDE and run the `main` method of any example class. Each example is self-contained: it sets up its own optimization input and prints the result to the console.
 
 ### Before you run all examples
 
-- **License:** the examples set the public evaluation license through `ExampleLicenseHelper`. Without a license, JOpt allows up to 10 elements (nodes and resources together), the public evaluation license up to 20, and the extended free license up to 30 nodes and 7 resources; the extended free license is available with a free sign-up (see [Extended free license](#extended-free-license)). Some examples need more than the public evaluation license: the clustering examples in `advanced/clustering`, `PerformanceModeBigOptiExample` and `CustomRouteLevelOddNumberOfElementsRestrictionExample`. `ExampleLicenseHelper` uses your license file instead when it exists at `src/main/resources/license/YOUR_LICENSE.jli`.
+- **License:** the examples set the signed public evaluation license through `ExampleLicenseHelper`, which reads `src/main/resources/jopt-public-evaluation-2028.json` from the class path; it allows up to 20 elements (nodes and resources together) and is valid until 2028-12-31. Without a license, JOpt allows up to 10 elements, and the extended free license up to 30 nodes and 7 resources; the extended free license is available with a free sign-up (see [Extended free license](#extended-free-license)). Some examples need more than the public evaluation license: the clustering examples in `advanced/clustering`, `PerformanceModeBigOptiExample` and `CustomRouteLevelOddNumberOfElementsRestrictionExample`. `ExampleLicenseHelper` uses your license file instead when it exists at `src/main/resources/license/YOUR_LICENSE.jli`.
 - **Order in `basic/io_03`:** the loaders that read `myopti.json.bz2` (`LoadOptimizationFromJsonExample`, `LoadOptimizationToFreshRunExample`, `LoadOptimizationFromJsonAndReassignNodes`, `LoadOptimizationFromJsonAndReassignPillar`) and `CreateCustomSolutionFromJSONExample` need that file in the working directory. Run `SaveOptimizationToJsonExample` first.
 - **Errors on purpose:** some examples throw an exception on purpose to show error handling: `CapacityCheckExample` and the examples in `expert/uncaughtexception`.
 
@@ -244,7 +271,7 @@ See the [official Maven documentation](https://maven.apache.org/guides/introduct
 **Always use the latest version. If a release candidate (`rc`) is available, prefer it over the stable release.**
 
 ```xml
-<!-- Stable -->
+<!-- Java 17 line, stable -->
 <dependency>
   <groupId>jopt</groupId>
   <artifactId>jopt.core.pg</artifactId>
@@ -254,11 +281,11 @@ See the [official Maven documentation](https://maven.apache.org/guides/introduct
 ```
 
 ```xml
-<!-- Latest release candidate (recommended) -->
+<!-- Java 25 line, latest release candidate (recommended) -->
 <dependency>
   <groupId>jopt</groupId>
   <artifactId>jopt.core.pg</artifactId>
-  <version>7.5.3-rc10-j17</version>
+  <version>8.0.0-rc4-j25</version>
   <classifier>shaded</classifier>
 </dependency>
 ```
@@ -266,7 +293,7 @@ See the [official Maven documentation](https://maven.apache.org/guides/introduct
 ### JavaDocs
 
 ```xml
-<!-- Stable -->
+<!-- Java 17 line, stable -->
 <dependency>
   <groupId>jopt</groupId>
   <artifactId>jopt.core.pg</artifactId>
@@ -276,11 +303,11 @@ See the [official Maven documentation](https://maven.apache.org/guides/introduct
 ```
 
 ```xml
-<!-- Latest release candidate -->
+<!-- Java 25 line, latest release candidate -->
 <dependency>
   <groupId>jopt</groupId>
   <artifactId>jopt.core.pg</artifactId>
-  <version>7.5.3-rc10-j17</version>
+  <version>8.0.0-rc4-j25</version>
   <classifier>javadoc</classifier>
 </dependency>
 ```
@@ -289,8 +316,8 @@ The JavaDocs are also available online as a [browsable reference](https://public
 
 ### Direct download
 
-- [Shaded JAR (7.5.3-rc10-j17)](https://repo.dna-evolutions.com/releases/jopt/jopt.core.pg/7.5.3-rc10-j17/jopt.core.pg-7.5.3-rc10-j17-shaded.jar)
-- [JavaDoc JAR (7.5.3-rc10-j17)](https://repo.dna-evolutions.com/releases/jopt/jopt.core.pg/7.5.3-rc10-j17/jopt.core.pg-7.5.3-rc10-j17-javadoc.jar)
+- [Shaded JAR (8.0.0-rc4-j25)](https://repo.dna-evolutions.com/releases/jopt/jopt.core.pg/8.0.0-rc4-j25/jopt.core.pg-8.0.0-rc4-j25-shaded.jar)
+- [JavaDoc JAR (8.0.0-rc4-j25)](https://repo.dna-evolutions.com/releases/jopt/jopt.core.pg/8.0.0-rc4-j25/jopt.core.pg-8.0.0-rc4-j25-javadoc.jar)
 - [All versions](https://repo.dna-evolutions.com/releases/jopt/jopt.core.pg/): one folder per version with its jars
 
 ### Snapshots (customers with a token)
@@ -332,7 +359,7 @@ JOpt is compatible with Gradle, SBT, IVY, Grape, Leiningen, and other JVM build 
 
 ## Java 8 legacy support
 
-Version **7.5.2** is the last release to include a Java 8 compatible build. From version 7.5.3 onward, Java 17 is required.
+Version **7.5.2** is the last release to include a Java 8 compatible build. From version 7.5.3 onward, Java 17 is required. The 8.0 line (branch `j25`) requires Java 25.
 
 On Java 8, use the [JOpt.TourOptimizer REST service](https://github.com/DNA-Evolutions/Docker-REST-TourOptimizer) in a container; a client in any language can be generated from its OpenAPI spec.
 
@@ -384,7 +411,8 @@ For new .NET integrations, the recommended path is to use the [JOpt.TourOptimize
 
 | Scenario | Requirement |
 |---|---|
-| Native Java (Java 17+) | Java 17+, Maven 3.6+ |
+| Native Java, branch `j25` | Java 25, Maven 3.6+ |
+| Native Java, branch `master` | Java 17+, Maven 3.6+ |
 | Native Java (Java 8 legacy) | Java 8, Maven (version 7.5.2-j8 only) |
 | Browser sandbox | Docker, 2 GB RAM minimum, 2 CPU cores |
 | .NET legacy | IKVM libraries, .NET 4.x framework (version 7.5.2 only) |

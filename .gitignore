@@ -20,3 +20,4 @@ src/main/java/com/dna/jopt/touroptimizer/java/examples/excluded/
 *.json
 !/src/main/resources/json/*.json
 misc/
+!/src/main/resources/jopt-public-evaluation-2028.json

@@ -135,7 +135,7 @@ public class CreateRestTourOptimizerInputWithoutSolutionExample {
 	 * Do the transformation to a valid Input for JOpt-TourOptimizer
 	 */
 
-	String licenseKey = ExampleLicenseHelper.PUBLIC_JSON_LICENSE; // Your license key
+	String licenseKey = ExampleLicenseHelper.publicLicenseJSON(); // Your license key
 
 	Duration timeOut = Duration.ofMinutes(10);
 
@@ -160,7 +160,7 @@ public class CreateRestTourOptimizerInputWithoutSolutionExample {
     public static String jsonFromOptimization(IOptimization opti)
 	    throws IOException, ConvertException, SerializationException {
 
-	String licenseKey = ExampleLicenseHelper.PUBLIC_JSON_LICENSE; // Replace by your license key
+	String licenseKey = ExampleLicenseHelper.publicLicenseJSON(); // Replace by your license key
 
 	Duration timeOut = Duration.ofMinutes(10);
 
