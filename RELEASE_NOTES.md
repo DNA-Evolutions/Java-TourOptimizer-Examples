@@ -3,10 +3,30 @@
 
 
 ## **Overview**
+- [Release Notes for Core 8.0.0-rc4-j25 (branch j25)](#release-notes-for-core-800-rc4-j25-branch-j25)
 - [Release Notes for Core Release 7.5.3](#release-notes-for-core-release-7-5-3)
 - [Release Notes for Core Release 7.5.2](#release-notes-for-core-release-7-5-2)
 - [Release Notes for Core Release 7.5.1](#release-notes-for-core-release-7-5-1)
 - [General Notes](#general-notes)
+
+---
+
+
+# **Release Notes for Core 8.0.0-rc4-j25 (branch j25)**
+
+The branch `j25` of this repository runs the examples on the JOpt 8.0 line, release candidate **8.0.0-rc4-j25**. The branch `master` stays on the Java 17 line.
+
+---
+
+## **Major Changes**
+
+* **Java 25:** the examples build with `maven.compiler.release` 25 and need a JDK 25.
+* **Jackson 3:** `ExtraInfoExample` and `ReadJsonConfigAndRunExample` use Jackson 3 (`tools.jackson`).
+* **Signed licenses only:** JOpt 8.0 accepts only signed licenses (scheme `jopt-ed25519-v1`), set as JSON with `setLicenseJSON(String)` or `setLicenseJSON(File)`. A license of the old form (`.jli` files, license keys) is refused at the start of a run with `LEGACY_SCHEME`.
+* **Public evaluation license from the class path:** `ExampleLicenseHelper` reads the signed public evaluation license from the class path. It allows up to 20 elements (nodes and resources together) and is valid until 2028-12-31.
+* **Your own license:** save your signed license as `src/main/resources/license/YOUR_LICENSE.json`. `ExampleLicenseHelper` and `SetLicenseExample` use it when the file exists, and Git ignores it.
+
+For the details see the [README](https://github.com/DNA-Evolutions/Java-TourOptimizer-Examples/blob/j25/README.md#java-17-or-java-25) and the [CHANGELOG.md](https://github.com/DNA-Evolutions/Java-TourOptimizer-Examples/blob/j25/CHANGELOG.md) of the branch `j25`.
 
 ---
 

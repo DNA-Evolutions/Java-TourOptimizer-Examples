@@ -55,10 +55,10 @@ The examples are grouped by level. Each level has a README, and each example has
 
 | Category | Description | Link |
 |---|---|---|
-| **Basic** | First optimizations, nodes, resources, time windows, I/O, result reading, licensing | [Basic examples](https://github.com/DNA-Evolutions/Java-TourOptimizer-Examples/tree/master/src/main/java/com/dna/jopt/touroptimizer/java/examples/basic) |
-| **Advanced** | Constraints, conditions, relations, PND, clustering, zones, overnight, FlexTime, CO2 | [Advanced examples](https://github.com/DNA-Evolutions/Java-TourOptimizer-Examples/tree/master/src/main/java/com/dna/jopt/touroptimizer/java/examples/advanced) |
-| **Expert** | Custom assessors, optimization schemes, performance mode, warm-start, exception handling | [Expert examples](https://github.com/DNA-Evolutions/Java-TourOptimizer-Examples/tree/master/src/main/java/com/dna/jopt/touroptimizer/java/examples/expert) |
-| **RESTful** | Bridge between the Java SDK and the REST API: serialize problems to JSON, run JSON payloads locally | [RESTful examples](https://github.com/DNA-Evolutions/Java-TourOptimizer-Examples/tree/master/src/main/java/com/dna/jopt/touroptimizer/java/examples/restful) |
+| **Basic** | First optimizations, nodes, resources, time windows, I/O, result reading, licensing | [Basic examples](https://github.com/DNA-Evolutions/Java-TourOptimizer-Examples/tree/j25/src/main/java/com/dna/jopt/touroptimizer/java/examples/basic) |
+| **Advanced** | Constraints, conditions, relations, PND, clustering, zones, overnight, FlexTime, CO2 | [Advanced examples](https://github.com/DNA-Evolutions/Java-TourOptimizer-Examples/tree/j25/src/main/java/com/dna/jopt/touroptimizer/java/examples/advanced) |
+| **Expert** | Custom assessors, optimization schemes, performance mode, warm-start, exception handling | [Expert examples](https://github.com/DNA-Evolutions/Java-TourOptimizer-Examples/tree/j25/src/main/java/com/dna/jopt/touroptimizer/java/examples/expert) |
+| **RESTful** | Bridge between the Java SDK and the REST API: serialize problems to JSON, run JSON payloads locally | [RESTful examples](https://github.com/DNA-Evolutions/Java-TourOptimizer-Examples/tree/j25/src/main/java/com/dna/jopt/touroptimizer/java/examples/restful) |
 
 ---
 
@@ -69,20 +69,20 @@ If you are new to JOpt, follow this progression through the Basic examples first
 ### Basic
 
 1. **Read the Basic elements tutorial**: [Basic elements](https://www.dna-evolutions.com/docs/getting-started/tutorials/basic-elements)
-2. **Run the first optimization**: [`firstoptimization_01/FirstOptimizationExample.java`](https://github.com/DNA-Evolutions/Java-TourOptimizer-Examples/blob/master/src/main/java/com/dna/jopt/touroptimizer/java/examples/basic/firstoptimization_01/FirstOptimizationExample.java), [Tutorial](https://www.dna-evolutions.com/docs/getting-started/tutorials/first-optimization)
-3. **Adopt a production execution pattern**: [`recommendedimplementation_02`](https://github.com/DNA-Evolutions/Java-TourOptimizer-Examples/tree/master/src/main/java/com/dna/jopt/touroptimizer/java/examples/basic/recommendedimplementation_02) (the recommended run pattern, a synchronous run and the legacy callback methods)
-4. **Persist and resume optimizations**: [`io_03`](https://github.com/DNA-Evolutions/Java-TourOptimizer-Examples/tree/master/src/main/java/com/dna/jopt/touroptimizer/java/examples/basic/io_03) (JSON/JSON.BZ2 save, load, checkpoint during run, KML export)
-5. **Provide your own distances and travel times**: [`connection_04`](https://github.com/DNA-Evolutions/Java-TourOptimizer-Examples/tree/master/src/main/java/com/dna/jopt/touroptimizer/java/examples/basic/connection_04) (directed edges, partial matrices, locationId, backup connector)
-6. **Read and analyse results**: [`readoutresult_05`](https://github.com/DNA-Evolutions/Java-TourOptimizer-Examples/tree/master/src/main/java/com/dna/jopt/touroptimizer/java/examples/basic/readoutresult_05) (routes, stop sequences, costs, violations)
-7. **Model non-geographic work items**: [`eventnode_06`](https://github.com/DNA-Evolutions/Java-TourOptimizer-Examples/tree/master/src/main/java/com/dna/jopt/touroptimizer/java/examples/basic/eventnode_06) (tasks without locations, such as calls and meetings)
-8. **Model hard SLA constraints**: [`pillar_07`](https://github.com/DNA-Evolutions/Java-TourOptimizer-Examples/tree/master/src/main/java/com/dna/jopt/touroptimizer/java/examples/basic/pillar_07) (Pillar and Captured nodes; nodes flow around pillars by architecture, not by cost)
-9. **Set up licensing**: [`setlicense_08`](https://github.com/DNA-Evolutions/Java-TourOptimizer-Examples/tree/master/src/main/java/com/dna/jopt/touroptimizer/java/examples/basic/setlicense_08) (file-based and JSON-based licensing)
+2. **Run the first optimization**: [`firstoptimization_01/FirstOptimizationExample.java`](https://github.com/DNA-Evolutions/Java-TourOptimizer-Examples/blob/j25/src/main/java/com/dna/jopt/touroptimizer/java/examples/basic/firstoptimization_01/FirstOptimizationExample.java), [Tutorial](https://www.dna-evolutions.com/docs/getting-started/tutorials/first-optimization)
+3. **Adopt a production execution pattern**: [`recommendedimplementation_02`](https://github.com/DNA-Evolutions/Java-TourOptimizer-Examples/tree/j25/src/main/java/com/dna/jopt/touroptimizer/java/examples/basic/recommendedimplementation_02) (the recommended run pattern, a synchronous run and the legacy callback methods)
+4. **Persist and resume optimizations**: [`io_03`](https://github.com/DNA-Evolutions/Java-TourOptimizer-Examples/tree/j25/src/main/java/com/dna/jopt/touroptimizer/java/examples/basic/io_03) (JSON/JSON.BZ2 save, load, checkpoint during run, KML export)
+5. **Provide your own distances and travel times**: [`connection_04`](https://github.com/DNA-Evolutions/Java-TourOptimizer-Examples/tree/j25/src/main/java/com/dna/jopt/touroptimizer/java/examples/basic/connection_04) (directed edges, partial matrices, locationId, backup connector)
+6. **Read and analyse results**: [`readoutresult_05`](https://github.com/DNA-Evolutions/Java-TourOptimizer-Examples/tree/j25/src/main/java/com/dna/jopt/touroptimizer/java/examples/basic/readoutresult_05) (routes, stop sequences, costs, violations)
+7. **Model non-geographic work items**: [`eventnode_06`](https://github.com/DNA-Evolutions/Java-TourOptimizer-Examples/tree/j25/src/main/java/com/dna/jopt/touroptimizer/java/examples/basic/eventnode_06) (tasks without locations, such as calls and meetings)
+8. **Model hard SLA constraints**: [`pillar_07`](https://github.com/DNA-Evolutions/Java-TourOptimizer-Examples/tree/j25/src/main/java/com/dna/jopt/touroptimizer/java/examples/basic/pillar_07) (Pillar and Captured nodes; nodes flow around pillars by architecture, not by cost)
+9. **Set up licensing**: [`setlicense_08`](https://github.com/DNA-Evolutions/Java-TourOptimizer-Examples/tree/j25/src/main/java/com/dna/jopt/touroptimizer/java/examples/basic/setlicense_08) (a signed JSON license, from a file or as text)
 
 ---
 
 ## Advanced examples
 
-The [Advanced examples](https://github.com/DNA-Evolutions/Java-TourOptimizer-Examples/tree/master/src/main/java/com/dna/jopt/touroptimizer/java/examples/advanced) cover resource-to-node conditions and skills, pickup and delivery (including fuzzy loads, timed transport, and production planning), node relations (same route, same resource, relative time windows), territory management via ZoneCodes and ZoneCrossing, clustering-based construction for large instances, AutoFilter for infeasible node removal, FlexTime, overnight stay and CO2 emission optimization.
+The [Advanced examples](https://github.com/DNA-Evolutions/Java-TourOptimizer-Examples/tree/j25/src/main/java/com/dna/jopt/touroptimizer/java/examples/advanced) cover resource-to-node conditions and skills, pickup and delivery (including fuzzy loads, timed transport, and production planning), node relations (same route, same resource, relative time windows), territory management via ZoneCodes and ZoneCrossing, clustering-based construction for large instances, AutoFilter for infeasible node removal, FlexTime, overnight stay and CO2 emission optimization.
 
 For a full feature overview including decision guidance on when to use each capability, see the [Special features overview](https://www.dna-evolutions.com/docs/learn-and-explore/special/special_features).
 
@@ -90,7 +90,7 @@ For a full feature overview including decision guidance on when to use each capa
 
 ## Expert examples
 
-The [Expert examples](https://github.com/DNA-Evolutions/Java-TourOptimizer-Examples/tree/master/src/main/java/com/dna/jopt/touroptimizer/java/examples/expert) change how the optimizer works. Topics include: injecting custom business rules via the Open Assessor (route-level and node-level), selecting and configuring the algorithm pipeline explicitly, performance mode for large-scale instances, warm-start from an existing plan, custom convergence criteria, deterministic uncaught exception handling for production deployments, result comparison and plan-delta analysis, and deep progress telemetry.
+The [Expert examples](https://github.com/DNA-Evolutions/Java-TourOptimizer-Examples/tree/j25/src/main/java/com/dna/jopt/touroptimizer/java/examples/expert) change how the optimizer works. Topics include: injecting custom business rules via the Open Assessor (route-level and node-level), selecting and configuring the algorithm pipeline explicitly, performance mode for large-scale instances, warm-start from an existing plan, custom convergence criteria, deterministic uncaught exception handling for production deployments, result comparison and plan-delta analysis, and deep progress telemetry.
 
 > A rule that must always hold belongs in a structural feature or an Open Assessor hard rule. Penalty weights are for preferences inside the feasible space.
 
@@ -100,7 +100,7 @@ For additional context see the [Special features overview](https://www.dna-evolu
 
 ## RESTful examples
 
-The [RESTful examples](https://github.com/DNA-Evolutions/Java-TourOptimizer-Examples/tree/master/src/main/java/com/dna/jopt/touroptimizer/java/examples/restful) bridge the Java SDK and the TourOptimizer REST API. They cover both directions of the serialization round-trip: building a problem in Java and serializing it to a REST-compatible JSON payload (with or without a pre-computed solution for warm-start workflows), and loading a REST JSON payload to run it locally with the Java core library without a server. These patterns are useful for debugging, hybrid pre-solver architectures, integration testing, and CI/CD test fixtures.
+The [RESTful examples](https://github.com/DNA-Evolutions/Java-TourOptimizer-Examples/tree/j25/src/main/java/com/dna/jopt/touroptimizer/java/examples/restful) bridge the Java SDK and the TourOptimizer REST API. They cover both directions of the serialization round-trip: building a problem in Java and serializing it to a REST-compatible JSON payload (with or without a pre-computed solution for warm-start workflows), and loading a REST JSON payload to run it locally with the Java core library without a server. These patterns are useful for debugging, hybrid pre-solver architectures, integration testing, and CI/CD test fixtures.
 
 For more context on the REST API itself see the [Docker REST TourOptimizer repository](https://github.com/DNA-Evolutions/Docker-REST-TourOptimizer) and the [interactive API documentation](https://www.dna-evolutions.com/api/).
 
@@ -215,9 +215,13 @@ Import the project as a Maven project in your IDE and run the `main` method of a
 
 ### Before you run all examples
 
-- **License:** the examples set the signed public evaluation license through `ExampleLicenseHelper`, which reads `src/main/resources/jopt-public-evaluation-2028.json` from the class path; it allows up to 20 elements (nodes and resources together) and is valid until 2028-12-31. Without a license, JOpt allows up to 10 elements, and the extended free license up to 30 nodes and 7 resources; the extended free license is available with a free sign-up (see [Extended free license](#extended-free-license)). Some examples need more than the public evaluation license: the clustering examples in `advanced/clustering`, `PerformanceModeBigOptiExample` and `CustomRouteLevelOddNumberOfElementsRestrictionExample`. `ExampleLicenseHelper` uses your license file instead when it exists at `src/main/resources/license/YOUR_LICENSE.jli`.
+- **License:** the examples set the signed public evaluation license through `ExampleLicenseHelper`, which reads `src/main/resources/jopt-public-evaluation-2028.json` from the class path; it allows up to 20 elements (nodes and resources together) and is valid until 2028-12-31. Without a license, JOpt allows up to 10 elements, and the extended free license up to 30 nodes and 7 resources; the extended free license is a signed license like the others, its limits come with the license, and it is available with a free sign-up (see [Extended free license](#extended-free-license)). Some examples need more than the public evaluation license: the clustering examples in `advanced/clustering`, `PerformanceModeBigOptiExample` and `CustomRouteLevelOddNumberOfElementsRestrictionExample`. `ExampleLicenseHelper` uses your license file instead when it exists at `src/main/resources/license/YOUR_LICENSE.json` (see [Your own license](#your-own-license-branch-j25-jopt-80)).
 - **Order in `basic/io_03`:** the loaders that read `myopti.json.bz2` (`LoadOptimizationFromJsonExample`, `LoadOptimizationToFreshRunExample`, `LoadOptimizationFromJsonAndReassignNodes`, `LoadOptimizationFromJsonAndReassignPillar`) and `CreateCustomSolutionFromJSONExample` need that file in the working directory. Run `SaveOptimizationToJsonExample` first.
 - **Errors on purpose:** some examples throw an exception on purpose to show error handling: `CapacityCheckExample` and the examples in `expert/uncaughtexception`.
+
+### Your own license (branch j25, JOpt 8.0)
+
+JOpt 8.0 accepts only signed licenses (scheme `jopt-ed25519-v1`), given as JSON text. Save your license as `src/main/resources/license/YOUR_LICENSE.json`. When that file exists, `ExampleLicenseHelper` sets it with `setLicenseJSON(File)`; otherwise it sets the public evaluation license. In your own code, pass the license as a file with `opti.setLicenseJSON(new File("..."))` (UTF-8) or as text with `opti.setLicenseJSON(json)`. JOpt 8.0 refuses licenses of the old form (`.jli` files, license keys) at the start of a run with `LEGACY_SCHEME`, so ask DNA Evolutions for a signed license. Git ignores the file (`*.json` in `.gitignore`), so your license stays local.
 
 ### Code formatter profile
 
@@ -423,8 +427,8 @@ For new .NET integrations, the recommended path is to use the [JOpt.TourOptimize
 
 ### Repository files
 
-- [RELEASE_NOTES.md](https://github.com/DNA-Evolutions/Java-TourOptimizer-Examples/blob/master/RELEASE_NOTES.md): release history
-- [CHANGELOG.md](https://github.com/DNA-Evolutions/Java-TourOptimizer-Examples/blob/master/CHANGELOG.md): detailed changelog for the examples and the JOpt library
+- [RELEASE_NOTES.md](https://github.com/DNA-Evolutions/Java-TourOptimizer-Examples/blob/j25/RELEASE_NOTES.md): release history
+- [CHANGELOG.md](https://github.com/DNA-Evolutions/Java-TourOptimizer-Examples/blob/j25/CHANGELOG.md): detailed changelog for the examples and the JOpt library
 - [Docker sandboxes](https://github.com/DNA-Evolutions/Docker-REST-TourOptimizer#docker-sandboxes-browser-based-evaluation): overview of the available sandbox environments
 
 ### Documentation
@@ -437,7 +441,7 @@ For new .NET integrations, the recommended path is to use the [JOpt.TourOptimize
 
 ### Extended free license
 
-Get an extended free license for customers evaluating the product. It allows up to 30 nodes and 7 resources (37 elements) and is available only with a free [sign-up](https://www.dna-evolutions.com/sign-up) on the DNA Evolutions website:  
+Get an extended free license for customers evaluating the product. It allows up to 30 nodes and 7 resources (37 elements). It is a signed license like the others, and its limits come with the license. It is available only with a free [sign-up](https://www.dna-evolutions.com/sign-up) on the DNA Evolutions website:  
 [DNA Evolutions Portal](https://www.dna-evolutions.com/portal) *(sign-in required)*
 
 ### Code and registry

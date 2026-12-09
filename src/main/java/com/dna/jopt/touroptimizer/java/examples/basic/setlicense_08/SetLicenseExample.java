@@ -63,14 +63,14 @@ import tech.units.indriya.quantity.Quantities;
  *
  * <p>Prerequisites: None: without a license file the example uses the public evaluation license
  * (see ExampleLicenseHelper). To use your own license, save it as
- * src/main/resources/license/YOUR_LICENSE.jli; the path is relative to the working directory.
+ * src/main/resources/license/YOUR_LICENSE.json; the path is relative to the working directory.
  *
  * @see <a href="https://github.com/DNA-Evolutions/Java-TourOptimizer-Examples/blob/master/src/main/java/com/dna/jopt/touroptimizer/java/examples/basic/setlicense_08/SetLicense.md">SetLicense.md</a>
  */
 public class SetLicenseExample extends Optimization {
 
-  // The file that ExampleLicenseHelper reads. Git ignores *.jli files, so a license stays local.
-  private static final String LICENSE_PATH = "src/main/resources/license/YOUR_LICENSE.jli";
+  // The file that ExampleLicenseHelper reads. Git ignores *.json files, so a license stays local.
+  private static final String LICENSE_PATH = "src/main/resources/license/YOUR_LICENSE.json";
 
   /**
    * Runs the example.
@@ -126,7 +126,7 @@ public class SetLicenseExample extends Optimization {
   private static void applyLicense(IOptimization opti) throws IOException {
     File licenseFile = new File(LICENSE_PATH);
     if (licenseFile.exists()) {
-      // setLicenseJSON, not setLicense(File): the license file holds the license as JSON.
+      // setLicenseJSON(File): JOpt 8.0 reads a signed license (jopt-ed25519-v1) as JSON.
       opti.setLicenseJSON(licenseFile);
       System.out.println("License: the license file " + LICENSE_PATH);
     } else {

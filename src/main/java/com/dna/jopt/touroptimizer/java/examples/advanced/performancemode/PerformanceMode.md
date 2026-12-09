@@ -320,7 +320,7 @@ This approach provides a pragmatic balance:
 
 - **PerformanceModeExample:** run its `main(String[] args)` method from your IDE, with the repository imported as a Maven project. You need a JDK in the version that the examples pom sets. You need no license file: without one, the example uses the public evaluation license (see the [license guide](https://www.dna-evolutions.com/docs/learn-and-explore/feature-guides/license)). Then set `USE_PERFORMANCE_MODE` to `false`, run it again and compare the last lines.
 - **PerformanceModeBigOptiExample:**
-  1. Put your own full license file where `ExampleLicenseHelper` looks for it, `src/main/resources/license/YOUR_LICENSE.jli`. [Set a license from a file](../../basic/setlicense_08/SetLicense.md) shows how the examples read it, and the [license guide: element limits](https://www.dna-evolutions.com/docs/learn-and-explore/feature-guides/license#free-license) lists what each license allows.
+  1. Put your own full license file where `ExampleLicenseHelper` looks for it, `src/main/resources/license/YOUR_LICENSE.json`. [Set a license from a file](../../basic/setlicense_08/SetLicense.md) shows how the examples read it, and the [license guide: element limits](https://www.dna-evolutions.com/docs/learn-and-explore/feature-guides/license#free-license) lists what each license allows.
   2. Run its `main(String[] args)` method from your IDE.
   3. Open the KML file in the working directory.
 
@@ -336,4 +336,4 @@ This approach provides a pragmatic balance:
 
 ---
 
-Added: 2026-02-17 (JOpt core 7.5.3-j17) | Last updated: 2026-12-08
+Added: 2026-02-17 (JOpt core 7.5.3-j17) | Last updated: 2026-12-09

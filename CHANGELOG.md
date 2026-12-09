@@ -15,6 +15,14 @@ Explanation of keys:
 
 ## Changelog Examples
 
+**v8.0.0-rc4-j25 (branch j25)**
+- Update: JOpt Java core 8.0.0-rc4-j25 on Java 25 (maven.compiler.release 25)
+- Update: Jackson 3 (tools.jackson) in ExtraInfoExample and ReadJsonConfigAndRunExample
+- Update: Signed licenses only: the examples set a license with setLicenseJSON, and a license of the old form is refused with LEGACY_SCHEME
+- Improvement: ExampleLicenseHelper reads the signed public evaluation license from the class path (up to 20 elements, valid until 2028-12-31)
+- Update: The own license file is src/main/resources/license/YOUR_LICENSE.json
+- Update: README and SetLicense.md for the signed licenses of JOpt 8.0
+
 **v7.5.3*
 - Update: Update version in README and add new nexus endpoint
 - Update: Remove FAQ and move to www.dna-evolutions.com

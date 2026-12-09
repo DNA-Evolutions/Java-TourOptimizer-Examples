@@ -25,7 +25,7 @@ public class ExampleLicenseHelper {
     // resource on the class path.
     private static final String PUBLIC_LICENSE_RESOURCE = "/jopt-public-evaluation-2028.json";
 
-    private static final String LICENSE_PATH = "src/main/resources/license/YOUR_LICENSE.jli";
+    private static final String LICENSE_PATH = "src/main/resources/license/YOUR_LICENSE.json";
 
     protected ExampleLicenseHelper() {
 	// Nothing to do

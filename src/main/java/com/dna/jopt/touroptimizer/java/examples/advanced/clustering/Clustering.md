@@ -345,7 +345,7 @@ If you want a single clear demonstration for customers, start with the KML outpu
 
 ## Run it
 
-1. Put your own full license file where `ExampleLicenseHelper` looks for it, `src/main/resources/license/YOUR_LICENSE.jli`. [Set a license from a file](../../basic/setlicense_08/SetLicense.md) shows how the examples read it, and the [license guide: element limits](https://www.dna-evolutions.com/docs/learn-and-explore/feature-guides/license#free-license) lists what each license allows.
+1. Put your own full license file where `ExampleLicenseHelper` looks for it, `src/main/resources/license/YOUR_LICENSE.json`. [Set a license from a file](../../basic/setlicense_08/SetLicense.md) shows how the examples read it, and the [license guide: element limits](https://www.dna-evolutions.com/docs/learn-and-explore/feature-guides/license#free-license) lists what each license allows.
 2. Run the `main(String[] args)` method of one of the three classes from your IDE, with the repository imported as a Maven project. You need a JDK in the version that the examples pom sets.
 3. Open the KML file in the working directory.
 
@@ -360,4 +360,4 @@ If you want a single clear demonstration for customers, start with the KML outpu
 
 ---
 
-Added: 2026-02-17 (JOpt core 7.5.3-j17) | Last updated: 2026-12-08
+Added: 2026-02-17 (JOpt core 7.5.3-j17) | Last updated: 2026-12-09
