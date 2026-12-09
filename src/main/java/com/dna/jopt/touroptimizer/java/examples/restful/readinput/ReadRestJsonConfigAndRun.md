@@ -274,6 +274,8 @@ The call `resultFuture.get()` blocks indefinitely. In production code, prefer `r
 
 The example uses the public evaluation license `ExampleLicenseHelper.PUBLIC_JSON_LICENSE` (up to 20 elements). `ReadJsonConfigAndRunExample` sets it with `ExampleLicenseHelper.setLicense(myOpti)` before the run starts; the JSON payload carries no license. Replace it with your own [JSON license key](https://www.dna-evolutions.com/docs/learn-and-explore/feature-guides/license) for larger problems.
 
+A payload that the `createinput` examples build for TourOptimizer 2.1.0 carries the signed public evaluation license in `extension.keySetting.jsonLicense`. The core version of this branch does not read the signed license: `resultFuture.get()` then throws an `ExecutionException` caused by an `InvalidLicenceException`. Remove `extension.keySetting` from such a payload before you run it here; the run then uses the license that `ExampleLicenseHelper.setLicense(myOpti)` set.
+
 ---
 
 ## End-to-end workflow recipes
@@ -281,7 +283,7 @@ The example uses the public evaluation license `ExampleLicenseHelper.PUBLIC_JSON
 ### Recipe A — Local round-trip test
 
 1. Run `CreateRestTourOptimizerInputWithoutSolutionExample` and copy the printed JSON.
-2. Paste it into `JSONInputProvider` as a new constant (or load from a file).
+2. Remove `extension.keySetting` (see [The public license key](#the-public-license-key)), then paste it into `JSONInputProvider` as a new constant (or load from a file).
 3. Run `ReadJsonConfigAndRunExample` with that JSON to verify the local result matches expectations.
 
 ### Recipe B — Debug a failed REST server run

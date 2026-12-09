@@ -14,6 +14,8 @@ package com.dna.jopt.touroptimizer.java.examples;
  */
 import java.io.File;
 import java.io.IOException;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
 
 import com.dna.jopt.framework.body.IOptimization;
 
@@ -34,6 +36,11 @@ public class ExampleLicenseHelper {
     	+ "  } ],\r\n"
     	+ "  \"key\" : \"PUBLIC-e6dc49fcbda599f45638d39794fd4f99b062c2ae96864e37ef\"\r\n"
     	+ "}";
+
+    // The signed public evaluation license (up to 20 elements, valid until 2028-12-31), a
+    // resource on the class path. The JSON inputs for TourOptimizer 2.1.0 carry this license;
+    // the local core runs of these examples use PUBLIC_JSON_LICENSE.
+    private static final String PUBLIC_LICENSE_RESOURCE = "/jopt-public-evaluation-2028.json";
 
     private static final String LICENSE_PATH = "src/main/resources/license/YOUR_LICENSE.jli";
 
@@ -60,5 +67,22 @@ public class ExampleLicenseHelper {
 	}
 
 	return true;
+    }
+
+    /**
+     * Reads the signed public evaluation license from the class path.
+     *
+     * @return the license as JSON
+     * @throws IOException if the license cannot be read
+     */
+    public static String publicLicenseJSON() throws IOException {
+
+	try (InputStream in = ExampleLicenseHelper.class.getResourceAsStream(PUBLIC_LICENSE_RESOURCE)) {
+	    if (in == null) {
+		throw new IOException("Public evaluation license not found on the class path: "
+			+ PUBLIC_LICENSE_RESOURCE);
+	    }
+	    return new String(in.readAllBytes(), StandardCharsets.UTF_8);
+	}
     }
 }
