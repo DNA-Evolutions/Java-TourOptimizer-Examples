@@ -65,8 +65,8 @@ import tech.units.indriya.quantity.Quantities;
  *
  * <p>
  * For production purpose, you should generate a client by using our <a href=
- * "https://swagger.dna-evolutions.com/v3/api-docs/OptimizeConfig">swagger
- * annotation</a>.
+ * "https://www.dna-evolutions.com/docs/touroptimizer/api-and-clients#the-openapi-schema">OpenAPI
+ * schema</a>.
  *
  * <p>
  * Visit <a href=
