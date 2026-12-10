@@ -164,4 +164,4 @@ Recommended companion doc:
 
 ---
 
-Added: 2020-05-27 (JOpt core 7.4.2) | Last updated: 2026-11-03
+Added: 2020-05-27 (JOpt core 7.4.2) | Last updated: 2026-12-10

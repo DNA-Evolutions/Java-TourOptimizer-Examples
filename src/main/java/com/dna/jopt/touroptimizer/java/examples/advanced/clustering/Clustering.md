@@ -360,4 +360,4 @@ If you want a single clear demonstration for customers, start with the KML outpu
 
 ---
 
-Added: 2026-02-17 (JOpt core 7.5.3-j17) | Last updated: 2026-12-08
+Added: 2026-02-17 (JOpt core 7.5.3-j17) | Last updated: 2026-12-10
