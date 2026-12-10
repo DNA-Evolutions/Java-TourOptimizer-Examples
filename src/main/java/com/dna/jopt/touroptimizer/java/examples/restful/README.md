@@ -12,7 +12,7 @@ The examples are organized into four major categories (hosted on GitHub):
 - [Basic](https://github.com/DNA-Evolutions/Java-TourOptimizer-Examples/tree/master/src/main/java/com/dna/jopt/touroptimizer/java/examples/basic)
 - [Advanced](https://github.com/DNA-Evolutions/Java-TourOptimizer-Examples/tree/master/src/main/java/com/dna/jopt/touroptimizer/java/examples/advanced)
 - [Expert](https://github.com/DNA-Evolutions/Java-TourOptimizer-Examples/tree/master/src/main/java/com/dna/jopt/touroptimizer/java/examples/expert)
-- [**RESTful**](https://github.com/DNA-Evolutions/Java-TourOptimizer-Examples/tree/master/src/main/java/com/dna/jopt/touroptimizer/java/examples/restful) ← you are here
+- [**RESTful**](https://github.com/DNA-Evolutions/Java-TourOptimizer-Examples/tree/master/src/main/java/com/dna/jopt/touroptimizer/java/examples/restful) <- you are here
 
 Each section has its own README. This README focuses on the **RESTful** package.
 
@@ -36,8 +36,8 @@ Each section has its own README. This README focuses on the **RESTful** package.
 
 JOpt.TourOptimizer is available both as a **Java library** (SDK) and as a **containerized REST service**. The RESTful examples package focuses on the interoperability between these two modes:
 
-- **Serialize Java → JSON**: take a problem built with the Java SDK and convert it into a REST-compatible JSON payload, ready to be submitted to any running TourOptimizer REST endpoint.
-- **Deserialize JSON → local run**: take a REST JSON payload (produced by the SDK, the Swagger UI, or an external client) and execute it locally using the Java core library. No REST server is needed.
+- **Serialize Java -> JSON**: take a problem built with the Java SDK and convert it into a REST-compatible JSON payload, ready to be submitted to any running TourOptimizer REST endpoint.
+- **Deserialize JSON -> local run**: take a REST JSON payload (produced by the SDK, the Swagger UI, or an external client) and execute it locally using the Java core library. No REST server is needed.
 
 These patterns are valuable in real projects for debugging, hybrid architectures, integration testing, and warm-start optimization workflows.
 
@@ -98,7 +98,7 @@ title="CodeServer Sandbox UI" alt="CodeServer Sandbox UI">
 
 *CodeServer Sandbox: run Java examples directly in the browser, no local tooling required.*
 
-> **Resource recommendation:** allocate at least 2–4 GB RAM and 2 CPU cores to the sandbox container for a smooth experience.
+> **Resource recommendation:** allocate at least 2-4 GB RAM and 2 CPU cores to the sandbox container for a smooth experience.
 
 For the full sandbox guide including REST-client sandboxes (Java, Python, C#) and quickstart tables, see:
 - [JOpt Sandboxes guide](https://www.dna-evolutions.com/docs/learn-and-explore/feature-guides/jopt-sandboxes)
@@ -112,13 +112,13 @@ The `restful` package contains two sub-packages:
 
 ```text
 restful/
-├── createinput/     ← Java optimization → REST-compatible JSON
-│   ├── CreateRestTourOptimizerInputWithoutSolutionExample.java
-│   └── CreateRestTourOptimizerInputWithSolutionExample.java
-│
-└── readinput/       ← REST JSON payload → local optimization run
-    ├── ReadJsonConfigAndRunExample.java
-    └── JSONInputProvider.java
++-- createinput/     <- Java optimization -> REST-compatible JSON
+|   +-- CreateRestTourOptimizerInputWithoutSolutionExample.java
+|   +-- CreateRestTourOptimizerInputWithSolutionExample.java
+|
++-- readinput/       <- REST JSON payload -> local optimization run
+    +-- ReadJsonConfigAndRunExample.java
+    +-- JSONInputProvider.java
 ```
 
 The two sub-packages represent **opposite directions** of the same serialization bridge. Together they form a complete **round-trip** from Java model to JSON and back.
@@ -226,17 +226,17 @@ The two sub-packages together form a complete round-trip:
 
 ```text
 Java IOptimization
-        │
-        │  JSONOptimization.fromOptization(...)
-        │  JSONOptimization.asJSON(...)
-        ▼
+        |
+        |  JSONOptimization.fromOptization(...)
+        |  JSONOptimization.asJSON(...)
+        v
 REST-compatible JSON string
-        │
-        ├──► Submit to TourOptimizer REST server  (via Swagger UI or REST client)
-        │            └── result JSON ◄─────────────────────────────────────┐
-        │                                                                   │
-        └──► Deserialize locally via RestOptimization / JSONOptimization   │
-                     └── run locally, get result ──────────────────────────┘
+        |
+        +--> Submit to TourOptimizer REST server  (via Swagger UI or REST client)
+        |            +-- result JSON <-------------------------------------+
+        |                                                                   |
+        +--> Deserialize locally via RestOptimization / JSONOptimization   |
+                     +-- run locally, get result --------------------------+
 ```
 
 ### Common round-trip workflows
@@ -343,3 +343,7 @@ For reading our license agreement and for further information about license plan
 
 A product by DNA Evolutions  
 https://www.dna-evolutions.com
+
+---
+
+Added: 2021-06-02 (JOpt core 7.4.7-rc4) | Last updated: 2026-12-10

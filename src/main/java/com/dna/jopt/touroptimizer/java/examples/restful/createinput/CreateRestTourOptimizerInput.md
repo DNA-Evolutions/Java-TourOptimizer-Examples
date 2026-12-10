@@ -175,8 +175,8 @@ System.out.println(json);
 
 The critical distinction is **when** `fromOptization(...)` is called:
 
-- **Without solution**: called on a fresh, unrun `IOptimization` → JSON contains only the problem definition. The REST server will optimize it entirely from scratch.
-- **With solution**: called on an already-run `IOptimization` → JSON embeds the current best solution. The REST server uses this as a seed and continues improving from there.
+- **Without solution**: called on a fresh, unrun `IOptimization` -> JSON contains only the problem definition. The REST server will optimize it entirely from scratch.
+- **With solution**: called on an already-run `IOptimization` -> JSON embeds the current best solution. The REST server uses this as a seed and continues improving from there.
 
 ### When to use this variant
 
@@ -241,7 +241,7 @@ The `WithoutSolution` example exposes `jsonFromOptimization(IOptimization opti)`
 5. Paste into `POST /api/v1/runs` and execute.
 6. Enter the returned `runId` in `GET /api/v1/runs/{runId}/result` and execute.
 
-### Recipe B: Java pre-solver → REST refinement
+### Recipe B: Java pre-solver -> REST refinement
 
 1. Run the optimization locally using `CreateRestTourOptimizerInputWithSolutionExample`.
 2. Capture the printed JSON (which contains the local solution).
@@ -283,3 +283,7 @@ For reading our license agreement and for further information about license plan
 ## Authors
 
 A product by [dna-evolutions](https://www.dna-evolutions.com) &copy;
+
+---
+
+Added: 2026-03-26 (JOpt core 7.5.3-rc1-j17) | Last updated: 2026-12-10

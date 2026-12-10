@@ -140,22 +140,29 @@ Each run writes the same file, so keep a copy of it before you generate another 
 
 ### Without a full license
 
-With the public evaluation license, each of the three classes ended with exit code 1 after a few seconds in two test runs, with the same messages both times.
+With the public evaluation license, each of the three classes ends with exit code 1 after a few seconds. The license refuses the run before it starts.
 
-- **Element count:** the last status event before the error starts with `StatusEvent(STATUS_INFO, Execeed number of elemens. Allowed vs. actual:` and continues with two numbers: the number of elements that the license allows, and the number of elements of the example, 74 for the two city-to-city examples and 1050 for `ClusteringInnerCityExample`.
-- **License error:** JOpt then logs the license error with this exception, and the example prints it once more in the error event `UNCAUGHT_EXCEPTION_IN_OPTIMIZATION`:
+- **Element count:** the last status event names the cause, the number of elements of the example and the number that the license allows. For `ClusteringCityToCityExample` it reads:
 
   ```text
-  com.dna.jopt.framework.exception.caught.InvalidLicenceException: The provided license data is not valid or no license is available. Please provide a valid license.
+  StatusEvent(STATUS_INFO, ELEMENT_LIMIT: Run refused by the license: 74 elements, the license allows 20.)
   ```
 
+  `ClusteringCityToCityKeepClustersForOptimizationExample` has 74 elements as well, and `ClusteringInnerCityExample` has 1050.
+- **License error:** JOpt logs the same message as an error, and the example prints the error event `LICENSE_REFUSED` (here for `ClusteringCityToCityExample`):
+
+  ```text
+  ErrorEvent(LICENSE_REFUSED, com.dna.jopt.framework.exception.caught.LicenseRefusedException: ELEMENT_LIMIT: Run refused by the license: 74 elements, the license allows 20.)
+  ```
+
+  `LicenseRefusedException` is an `InvalidLicenceException`, and its `getRefusalCause()` returns `ELEMENT_LIMIT`.
 - **End of the run:** the wait in `startAndPresentResult` ends with an `ExecutionException` whose cause is the license error above, and `main` ends with it:
 
   ```text
-  Exception in thread "main" java.util.concurrent.ExecutionException: com.dna.jopt.framework.exception.caught.InvalidLicenceException: The provided license data is not valid or no license is available. Please provide a valid license.
+  Exception in thread "main" java.util.concurrent.ExecutionException: com.dna.jopt.framework.exception.caught.LicenseRefusedException: ELEMENT_LIMIT: Run refused by the license: 74 elements, the license allows 20.
   ```
 
-  The stack trace that follows has a `Caused by:` line with `InvalidLicenceException`. The run prints no result and writes no KML file.
+  The stack trace that follows has a `Caused by:` line with `LicenseRefusedException`. The run prints no result and writes no KML file.
 
 The clustering construction feature guide shows figures of construction results for phyllotaxis data of its own, with 40 resources, and for city-to-city data across Germany; the guide made its city-to-city figure with an earlier version of `SmartConstructionAlgo`.
 

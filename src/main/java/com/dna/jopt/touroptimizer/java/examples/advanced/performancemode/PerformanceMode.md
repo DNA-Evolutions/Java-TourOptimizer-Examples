@@ -115,22 +115,28 @@ For the comparison, a variant of the class with `USE_PERFORMANCE_MODE` set to `f
 
 ### PerformanceModeBigOptiExample without a full license
 
-With the public evaluation license, the class ended with exit code 1 after a few seconds in two test runs, with the same messages both times:
+With the public evaluation license, the class ends with exit code 1 after a few seconds. The license refuses the run before it starts:
 
-- **Element count:** the last status event before the error starts with `StatusEvent(STATUS_INFO, Execeed number of elemens. Allowed vs. actual:` and continues with two numbers: the number of elements that the license allows, and the number of elements of the example, 2040.
-- **License error:** JOpt then logs the license error with this exception, and the example prints it once more in the error event `UNCAUGHT_EXCEPTION_IN_OPTIMIZATION`:
+- **Element count:** the last status event names the cause, the number of elements of the example and the number that the license allows:
 
   ```text
-  com.dna.jopt.framework.exception.caught.InvalidLicenceException: The provided license data is not valid or no license is available. Please provide a valid license.
+  StatusEvent(STATUS_INFO, ELEMENT_LIMIT: Run refused by the license: 2040 elements, the license allows 20.)
   ```
 
+- **License error:** JOpt logs the same message as an error, and the example prints the error event `LICENSE_REFUSED`:
+
+  ```text
+  ErrorEvent(LICENSE_REFUSED, com.dna.jopt.framework.exception.caught.LicenseRefusedException: ELEMENT_LIMIT: Run refused by the license: 2040 elements, the license allows 20.)
+  ```
+
+  `LicenseRefusedException` is an `InvalidLicenceException`, and its `getRefusalCause()` returns `ELEMENT_LIMIT`.
 - **End of the run:** the wait in `startAndPresentResult` ends with an `ExecutionException` whose cause is the license error above, and `main` ends with it:
 
   ```text
-  Exception in thread "main" java.util.concurrent.ExecutionException: com.dna.jopt.framework.exception.caught.InvalidLicenceException: The provided license data is not valid or no license is available. Please provide a valid license.
+  Exception in thread "main" java.util.concurrent.ExecutionException: com.dna.jopt.framework.exception.caught.LicenseRefusedException: ELEMENT_LIMIT: Run refused by the license: 2040 elements, the license allows 20.
   ```
 
-  The stack trace that follows has a `Caused by:` line with `InvalidLicenceException`. The run prints no result and no run time and writes no KML file.
+  The stack trace that follows has a `Caused by:` line with `LicenseRefusedException`. The run prints no result and no run time and writes no KML file.
 
 ### PerformanceModeBigOptiExample with a full license
 
@@ -336,4 +342,4 @@ This approach provides a pragmatic balance:
 
 ---
 
-Added: 2026-02-17 (JOpt core 7.5.3-j17) | Last updated: 2026-12-09
+Added: 2026-02-17 (JOpt core 7.5.3-j17) | Last updated: 2026-12-10

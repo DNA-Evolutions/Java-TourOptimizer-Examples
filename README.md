@@ -146,8 +146,10 @@ The examples come in two branches. Pick the one that matches your JDK:
 
 | Branch | JOpt core | JDK | License in the examples |
 |---|---|---|---|
-| `master` | `7.5.3-rc10-j17` | 17 | the public evaluation license (up to 20 elements) |
+| `master` | `7.5.3-rc11-j17` | 17 | the signed public evaluation license (up to 20 elements, valid until 2028-12-31) |
 | `j25` | `8.0.0-rc4-j25` | 25 | the signed public evaluation license (up to 20 elements, valid until 2028-12-31) |
+
+Both branches read signed licenses (scheme `jopt-ed25519-v1`): the Java 17 line from core 7.5.3-rc11-j17 on, and JOpt 8.0 on Java 25. The same license file works with both. On Java 17 the older license format still works, but it is deprecated and will not be extended.
 
 The `j25` branch runs the JOpt 8.0 line: Java 25, Jackson 3 (`tools.jackson`) and signed licenses. To clone it:
 
@@ -168,7 +170,7 @@ The sandbox is a browser-based IDE ([code-server](https://github.com/cdr/code-se
 | Tag | Java | Branch it clones | JOpt core |
 |---|---|---|---|
 | `latest` (also `2.0-j25`) | 25 | `j25` | `8.0.0-rc4-j25` |
-| `1.6` | 17 | `master` | `7.5.3-rc10-j17` |
+| `1.6` | 17 | `master` | `7.5.3-rc11-j17` |
 
 Preview (click to enlarge):
 
@@ -455,7 +457,7 @@ For new .NET integrations, the recommended path is to use the [JOpt.TourOptimize
 
 ### Extended free license
 
-Get an extended free license for your evaluation. It comes with a free [sign-up](https://www.dna-evolutions.com/sign-up) on the DNA Evolutions website. After sign-in, the portal page "Extended free License" holds it in two formats: the signed format for JOpt 8.0 (Java 25) and the older format for the Java 17 builds. The `j25` branch runs JOpt 8.0 and needs the signed format; it is a signed license like the others, and its limits come with the license. The [license guide: extended free license](https://www.dna-evolutions.com/docs/learn-and-explore/feature-guides/license#free-license) gives its limits.
+Get an extended free license for your evaluation. It comes with a free [sign-up](https://www.dna-evolutions.com/sign-up) on the DNA Evolutions website. After sign-in, the portal page "Extended free License" holds it in two formats. The signed format works with JOpt 8.0 (Java 25) and, from core 7.5.3-rc11-j17 on, with Java 17. The older format is a deprecated fallback for older Java 17 builds only. The `j25` branch runs JOpt 8.0 and needs the signed format; it is a signed license like the others, and its limits come with the license. The [license guide: extended free license](https://www.dna-evolutions.com/docs/learn-and-explore/feature-guides/license#free-license) gives its limits.
 
 ### Larger evaluations
 

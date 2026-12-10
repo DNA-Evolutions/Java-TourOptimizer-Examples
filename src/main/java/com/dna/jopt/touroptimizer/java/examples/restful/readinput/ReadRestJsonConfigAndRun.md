@@ -42,12 +42,12 @@ The flow is straightforward:
 
 ```text
 JSON string
-    → RestOptimization  (deserialization via ObjectMapper)
-    → OptimizationConfig<JSONConfig>  (via opti.asConfig())
-    → [optional: modify the config immutably]
-    → JSONOptimization.startAsynchConfigFuture(config)
-    → OptimizationConfig<JSONConfig> result
-    → JSONOptimization.asJSON(result)  (print or use)
+    -> RestOptimization  (deserialization via ObjectMapper)
+    -> OptimizationConfig<JSONConfig>  (via opti.asConfig())
+    -> [optional: modify the config immutably]
+    -> JSONOptimization.startAsynchConfigFuture(config)
+    -> OptimizationConfig<JSONConfig> result
+    -> JSONOptimization.asJSON(result)  (print or use)
 ```
 
 The key insight is that `RestOptimization` is a wrapper around `OptimizationConfig<JSONConfig>`. Once you have a config object, the local `JSONOptimization` engine can run it identically to how the REST server would.
@@ -336,3 +336,7 @@ For reading our license agreement and for further information about license plan
 ## Authors
 
 A product by [dna-evolutions](https://www.dna-evolutions.com) &copy;
+
+---
+
+Added: 2026-03-26 (JOpt core 7.5.3-rc1-j17) | Last updated: 2026-12-10
