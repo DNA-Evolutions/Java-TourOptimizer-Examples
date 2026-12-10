@@ -156,7 +156,7 @@ Recommended companion doc:
 - [License guide](https://www.dna-evolutions.com/docs/learn-and-explore/feature-guides/license): the license JSON, the element limits and how to set a license.
 - [Optimization properties](https://www.dna-evolutions.com/docs/learn-and-explore/feature-guides/optimization_properties): the property reference.
 - [Documentation Hub introduction](https://www.dna-evolutions.com/docs/getting-started/home/introduction): the introduction to the documentation.
-- [Public JavaDocs](https://public.javadoc.dna-evolutions.com): the API documentation of JOpt.
+- [Public JavaDocs](https://www.dna-evolutions.com/javadoc/): the API documentation of JOpt.
 - [Public Maven repository](https://repo.dna-evolutions.com/releases): the Maven repository with the JOpt artifacts.
 - [RELEASE_NOTES.md](https://github.com/DNA-Evolutions/Java-TourOptimizer-Examples/blob/master/RELEASE_NOTES.md): the release notes of this repository.
 - [CHANGELOG.md](https://github.com/DNA-Evolutions/Java-TourOptimizer-Examples/blob/master/CHANGELOG.md): the change log of this repository.

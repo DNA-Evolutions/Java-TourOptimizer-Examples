@@ -7,7 +7,7 @@ A Maven project with Java examples for JOpt.TourOptimizer by DNA Evolutions. JOp
 - **Documentation hub:** [dna-evolutions.com/docs/getting-started/home/introduction](https://www.dna-evolutions.com/docs/getting-started/home/introduction)
 - **Special features:** [dna-evolutions.com/docs/learn-and-explore/special/special_features](https://www.dna-evolutions.com/docs/learn-and-explore/special/special_features)
 - **Interactive API:** [dna-evolutions.com/api](https://www.dna-evolutions.com/api/)
-- **JavaDocs:** [public.javadoc.dna-evolutions.com](https://public.javadoc.dna-evolutions.com)
+- **JavaDocs:** [www.dna-evolutions.com/javadoc](https://www.dna-evolutions.com/javadoc/)
 - **Maven repository:** [repo.dna-evolutions.com/releases](https://repo.dna-evolutions.com/releases)
 
 ---
@@ -229,7 +229,7 @@ Import the project as a Maven project in your IDE and run the `main` method of a
 
 ### Before you run all examples
 
-- **License:** the examples set the public evaluation license through `ExampleLicenseHelper`. Without a license, JOpt allows up to 10 elements (nodes, resources and pillars together), the public evaluation license up to 20. For a larger evaluation, ask DNA Evolutions for an evaluation license (see [Larger evaluations](#larger-evaluations)). Some examples need more than the public evaluation license: the clustering examples in `advanced/clustering`, `PerformanceModeBigOptiExample` and `CustomRouteLevelOddNumberOfElementsRestrictionExample`. `ExampleLicenseHelper` uses your license file instead when it exists at `src/main/resources/license/YOUR_LICENSE.jli`.
+- **License:** the examples set the public evaluation license through `ExampleLicenseHelper`. Without a license, JOpt allows up to 10 elements (nodes, resources and pillars together), the public evaluation license up to 20. The extended free license comes with a free sign-up on the DNA Evolutions website (see [Extended free license](#extended-free-license)). For a larger evaluation, ask DNA Evolutions for an evaluation license (see [Larger evaluations](#larger-evaluations)). Some examples need more than the public evaluation license: the clustering examples in `advanced/clustering`, `PerformanceModeBigOptiExample` and `CustomRouteLevelOddNumberOfElementsRestrictionExample`. `ExampleLicenseHelper` uses your license file instead when it exists at `src/main/resources/license/YOUR_LICENSE.jli`.
 - **Order in `basic/io_03`:** the loaders that read `myopti.json.bz2` (`LoadOptimizationFromJsonExample`, `LoadOptimizationToFreshRunExample`, `LoadOptimizationFromJsonAndReassignNodes`, `LoadOptimizationFromJsonAndReassignPillar`) and `CreateCustomSolutionFromJSONExample` need that file in the working directory. Run `SaveOptimizationToJsonExample` first.
 - **Errors on purpose:** some examples throw an exception on purpose to show error handling: `CapacityCheckExample` and the examples in `expert/uncaughtexception`.
 
@@ -326,7 +326,7 @@ See the [official Maven documentation](https://maven.apache.org/guides/introduct
 </dependency>
 ```
 
-The JavaDocs are also available online as a [browsable reference](https://public.javadoc.dna-evolutions.com/).
+The JavaDocs are also available online as a [browsable reference](https://www.dna-evolutions.com/javadoc/).
 
 ### Direct download
 
@@ -446,11 +446,15 @@ For new .NET integrations, the recommended path is to use the [JOpt.TourOptimize
 - [Special features overview](https://www.dna-evolutions.com/docs/learn-and-explore/special/special_features)
 - [Optimization properties](https://www.dna-evolutions.com/docs/learn-and-explore/feature-guides/optimization_properties)
 - [Interactive API testing](https://www.dna-evolutions.com/api/)
-- [JavaDocs (online)](https://public.javadoc.dna-evolutions.com)
+- [JavaDocs (online)](https://www.dna-evolutions.com/javadoc/)
+
+### Extended free license
+
+Get an extended free license for your evaluation. It comes with a free [sign-up](https://www.dna-evolutions.com/sign-up) on the DNA Evolutions website. After sign-in, the portal page "Extended free License" holds it in two formats: the signed format for JOpt 8.0 (Java 25) and the older format for the Java 17 builds. The `master` branch runs on Java 17 and needs the older format; that format will not be extended. The [license guide: extended free license](https://www.dna-evolutions.com/docs/learn-and-explore/feature-guides/license#free-license) gives its limits.
 
 ### Larger evaluations
 
-For an evaluation with more elements than the public evaluation license allows, [contact DNA Evolutions](https://www.dna-evolutions.com/contact). DNA Evolutions issues larger evaluation licenses on request, by hand; no sign-up issues a license automatically. The [license guide: element limits](https://www.dna-evolutions.com/docs/learn-and-explore/feature-guides/license#free-license) lists the limits.
+For an evaluation with more elements than the public evaluation license allows, [contact DNA Evolutions](https://www.dna-evolutions.com/contact). DNA Evolutions issues larger evaluation licenses on request, by hand. The [license guide: element limits](https://www.dna-evolutions.com/docs/learn-and-explore/feature-guides/license#free-license) lists the limits.
 
 ### Code and registry
 

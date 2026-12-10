@@ -300,7 +300,7 @@ Why:
 ## Practical notes for running the examples
 
 ### License requirement
-These examples contain more elements than the public evaluation license in `ExampleLicenseHelper` allows (see the [license guide: element limits](https://www.dna-evolutions.com/docs/learn-and-explore/feature-guides/license#free-license)). Therefore a **full license is required** (the source files explicitly warn about this); for an evaluation, DNA Evolutions issues a larger evaluation license on request ([contact](https://www.dna-evolutions.com/contact)).
+These examples contain more elements than the public evaluation license in `ExampleLicenseHelper` allows (see the [license guide: element limits](https://www.dna-evolutions.com/docs/learn-and-explore/feature-guides/license#free-license)). Therefore a **full license is required** (the source files explicitly warn about this). For an evaluation, check the limits of the [extended free license](https://www.dna-evolutions.com/docs/learn-and-explore/feature-guides/license#free-license) (on this branch its older format for the Java 17 builds), which comes with a free [sign-up](https://www.dna-evolutions.com/sign-up) on the DNA Evolutions website; for more elements, DNA Evolutions issues a larger evaluation license on request ([contact](https://www.dna-evolutions.com/contact)).
 
 ### Output artifacts
 All examples export KML files to the working directory.  

@@ -258,7 +258,7 @@ Run the `main(String[] args)` method of either class from your IDE, with the rep
 
 - [LatLon2PlusCodeBackAndForthExample.java](https://github.com/DNA-Evolutions/Java-TourOptimizer-Examples/blob/master/src/main/java/com/dna/jopt/touroptimizer/java/examples/advanced/openlocation/LatLon2PlusCodeBackAndForthExample.java): the conversion without an optimization.
 - [OptimizationWithOpenLocationCodesExample.java](https://github.com/DNA-Evolutions/Java-TourOptimizer-Examples/blob/master/src/main/java/com/dna/jopt/touroptimizer/java/examples/advanced/openlocation/OptimizationWithOpenLocationCodesExample.java): the optimization built from codes.
-- [Open Location Code package in the JOpt JavaDocs](https://public.javadoc.dna-evolutions.com/com/dna/jopt/member/unit/converter/openlocation/package-summary.html): the API documentation of `OpenLocation` and the converter.
+- [Open Location Code package in the JOpt JavaDocs](https://www.dna-evolutions.com/javadoc/j17/latest/com/dna/jopt/member/unit/converter/openlocation/package-summary.html): the API documentation of `OpenLocation` and the converter.
 - [Plus Codes](https://maps.google.com/pluscodes/): the public description of Open Location Codes.
 - [Recommended ways to run an optimization](../../basic/recommendedimplementation_02/RecommendedImplementation.md): the recommended run pattern, a synchronous run and the legacy callback methods.
 - [Advanced examples](../README.md): the overview of all Advanced examples.
