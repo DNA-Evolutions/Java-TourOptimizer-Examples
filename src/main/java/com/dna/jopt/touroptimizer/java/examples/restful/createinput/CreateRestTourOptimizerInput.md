@@ -76,11 +76,11 @@ The `timeOut` value serves a dual purpose:
 - It limits the serialization process on the Java side.
 - It is embedded in the JSON payload and used by the REST server as the **maximum allowed optimization duration**.
 
-> **Note:** The example uses the signed public evaluation license that `ExampleLicenseHelper.publicLicenseJSON()` reads from the class path (up to 20 elements, valid until 2028-12-31). Replace it with your own [JSON license key](https://www.dna-evolutions.com/docs/learn-and-explore/feature-guides/license) for larger problems.
+> **Note:** The example uses the signed public evaluation license that `ExampleLicenseHelper.publicLicenseJSON()` reads from the class path (see the [license guide: element limits](https://www.dna-evolutions.com/docs/learn-and-explore/feature-guides/license#free-license); valid until 2028-12-31). Replace it with your own [JSON license key](https://www.dna-evolutions.com/docs/learn-and-explore/feature-guides/license) for larger problems.
 
 ---
 
-## Example 1 - Without solution (fresh start)
+## Example 1: Without solution (fresh start)
 
 **Class:** `CreateRestTourOptimizerInputWithoutSolutionExample`
 

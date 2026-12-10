@@ -272,7 +272,7 @@ The call `resultFuture.get()` blocks indefinitely. In production code, prefer `r
 
 ### The public license key
 
-The example uses the signed public evaluation license that `ExampleLicenseHelper.publicLicenseJSON()` reads from the class path (up to 20 elements, valid until 2028-12-31). `ReadJsonConfigAndRunExample` sets it with `ExampleLicenseHelper.setLicense(myOpti)` before the run starts; the JSON payload carries no license. Replace it with your own [JSON license key](https://www.dna-evolutions.com/docs/learn-and-explore/feature-guides/license) for larger problems.
+The example uses the signed public evaluation license that `ExampleLicenseHelper.publicLicenseJSON()` reads from the class path (see the [license guide: element limits](https://www.dna-evolutions.com/docs/learn-and-explore/feature-guides/license#free-license); valid until 2028-12-31). `ReadJsonConfigAndRunExample` sets it with `ExampleLicenseHelper.setLicense(myOpti)` before the run starts; the JSON payload carries no license. Replace it with your own [JSON license key](https://www.dna-evolutions.com/docs/learn-and-explore/feature-guides/license) for larger problems.
 
 ---
 

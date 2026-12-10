@@ -170,7 +170,7 @@ public static String jsonFromOptimization(IOptimization opti)
 
 The `timeOut` value is embedded in the JSON payload and is used by the REST server as the **maximum allowed optimization duration**.
 
-> **Warning:** Replace `"YOUR_JSON_LIC"` with a valid [JSON license key](https://www.dna-evolutions.com/docs/learn-and-explore/feature-guides/license). The JSON carries the license as `extension.keySetting.jsonLicense`. The `createinput` examples put the signed public evaluation license there (20 elements, valid until 2028-12-31), read by `ExampleLicenseHelper.publicLicenseJSON()`. A TourOptimizer in trusted mode refuses a payload without a license with `403 LICENSE_MISSING`, unless the server has a default license (`DNA_DEFAULT_LIC`).
+> **Warning:** Replace `"YOUR_JSON_LIC"` with a valid [JSON license key](https://www.dna-evolutions.com/docs/learn-and-explore/feature-guides/license). The JSON carries the license as `extension.keySetting.jsonLicense`. The `createinput` examples put the signed public evaluation license there (see the [license guide: element limits](https://www.dna-evolutions.com/docs/learn-and-explore/feature-guides/license#free-license); valid until 2028-12-31), read by `ExampleLicenseHelper.publicLicenseJSON()`. A TourOptimizer in trusted mode refuses a payload without a license with `403 LICENSE_MISSING`, unless the server has a default license (`DNA_DEFAULT_LIC`).
 
 ---
 
