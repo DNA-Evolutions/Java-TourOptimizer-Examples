@@ -42,12 +42,12 @@ The flow is straightforward:
 
 ```text
 JSON string
-    → RestOptimization  (deserialization via ObjectMapper)
-    → OptimizationConfig<JSONConfig>  (via opti.asConfig())
-    → [optional: modify the config immutably]
-    → JSONOptimization.startAsynchConfigFuture(config)
-    → OptimizationConfig<JSONConfig> result
-    → JSONOptimization.asJSON(result)  (print or use)
+    -> RestOptimization  (deserialization via ObjectMapper)
+    -> OptimizationConfig<JSONConfig>  (via opti.asConfig())
+    -> [optional: modify the config immutably]
+    -> JSONOptimization.startAsynchConfigFuture(config)
+    -> OptimizationConfig<JSONConfig> result
+    -> JSONOptimization.asJSON(result)  (print or use)
 ```
 
 The key insight is that `RestOptimization` is a wrapper around `OptimizationConfig<JSONConfig>`. Once you have a config object, the local `JSONOptimization` engine can run it identically to how the REST server would.
@@ -272,9 +272,9 @@ The call `resultFuture.get()` blocks indefinitely. In production code, prefer `r
 
 ### The public license key
 
-The example uses the public evaluation license `ExampleLicenseHelper.PUBLIC_JSON_LICENSE` (see the [license guide: element limits](https://www.dna-evolutions.com/docs/learn-and-explore/feature-guides/license#free-license)). `ReadJsonConfigAndRunExample` sets it with `ExampleLicenseHelper.setLicense(myOpti)` before the run starts; the JSON payload carries no license. Replace it with your own [JSON license key](https://www.dna-evolutions.com/docs/learn-and-explore/feature-guides/license) for larger problems.
+The example uses the signed public evaluation license that `ExampleLicenseHelper.publicLicenseJSON()` reads from the class path (see the [license guide: element limits](https://www.dna-evolutions.com/docs/learn-and-explore/feature-guides/license#free-license); valid until 2028-12-31). `ReadJsonConfigAndRunExample` sets it with `ExampleLicenseHelper.setLicense(myOpti)` before the run starts; the JSON payload carries no license. Replace it with your own [JSON license key](https://www.dna-evolutions.com/docs/learn-and-explore/feature-guides/license) for larger problems.
 
-A payload that the `createinput` examples build for TourOptimizer 2.1.0 carries the signed public evaluation license in `extension.keySetting.jsonLicense`. The core version of this branch does not read the signed license: `resultFuture.get()` then throws an `ExecutionException` caused by an `InvalidLicenceException`. Remove `extension.keySetting` from such a payload before you run it here; the run then uses the license that `ExampleLicenseHelper.setLicense(myOpti)` set.
+A payload that the `createinput` examples build for TourOptimizer 2.1.0 carries the signed public evaluation license in `extension.keySetting.jsonLicense`. The core version of this branch (7.5.3-rc11-j17) reads the signed license, so such a payload runs as it is.
 
 ---
 
@@ -283,7 +283,7 @@ A payload that the `createinput` examples build for TourOptimizer 2.1.0 carries 
 ### Recipe A: Local round-trip test
 
 1. Run `CreateRestTourOptimizerInputWithoutSolutionExample` and copy the printed JSON.
-2. Remove `extension.keySetting` (see [The public license key](#the-public-license-key)), then paste it into `JSONInputProvider` as a new constant (or load from a file).
+2. Paste it into `JSONInputProvider` as a new constant (or load from a file).
 3. Run `ReadJsonConfigAndRunExample` with that JSON to verify the local result matches expectations.
 
 ### Recipe B: Debug a failed REST server run
@@ -338,3 +338,7 @@ For reading our license agreement and for further information about license plan
 ## Authors
 
 A product by [dna-evolutions](https://www.dna-evolutions.com) &copy;
+
+---
+
+Added: 2026-03-26 (JOpt core 7.5.3-rc1-j17) | Last updated: 2026-12-10

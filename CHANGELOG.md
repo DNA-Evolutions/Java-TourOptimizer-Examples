@@ -15,6 +15,14 @@ Explanation of keys:
 
 ## Changelog Examples
 
+**v7.5.3-rc11-j17**
+- Update: JOpt Java core 7.5.3-rc11-j17, the first Java 17 version that reads signed licenses (scheme jopt-ed25519-v1)
+- Improvement: ExampleLicenseHelper reads the signed public evaluation license from the class path and sets it with setLicenseJSON (up to 20 elements, valid until 2028-12-31)
+- Update: Remove the constant with the public evaluation license of the older form from ExampleLicenseHelper
+- Update: The own license file is src/main/resources/license/YOUR_LICENSE.json, and the older license format is deprecated
+- Update: README, SetLicense.md, Clustering.md and PerformanceMode.md for signed licenses on Java 17 and for runs refused by the license
+- Improvement: The RESTful example pages read the signed license, end with a footer and use ASCII text
+
 **v7.5.3*
 - Update: Update version in README and add new nexus endpoint
 - Update: Remove FAQ and move to www.dna-evolutions.com

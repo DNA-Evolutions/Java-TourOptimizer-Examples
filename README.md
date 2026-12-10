@@ -146,8 +146,10 @@ The examples come in two branches. Pick the one that matches your JDK:
 
 | Branch | JOpt core | JDK | License in the examples |
 |---|---|---|---|
-| `master` | `7.5.3-rc10-j17` | 17 | the public evaluation license (up to 20 elements) |
+| `master` | `7.5.3-rc11-j17` | 17 | the signed public evaluation license (up to 20 elements, valid until 2028-12-31) |
 | `j25` | `8.0.0-rc4-j25` | 25 | the signed public evaluation license (up to 20 elements, valid until 2028-12-31) |
+
+Both branches read signed licenses (scheme `jopt-ed25519-v1`): the Java 17 line from core 7.5.3-rc11-j17 on, and JOpt 8.0 on Java 25. The same license file works with both. On Java 17 the older license format still works, but it is deprecated and will not be extended.
 
 The `j25` branch runs the JOpt 8.0 line: Java 25, Jackson 3 (`tools.jackson`) and signed licenses. To clone it:
 
@@ -168,7 +170,7 @@ The sandbox is a browser-based IDE ([code-server](https://github.com/cdr/code-se
 | Tag | Java | Branch it clones | JOpt core |
 |---|---|---|---|
 | `latest` (also `2.0-j25`) | 25 | `j25` | `8.0.0-rc4-j25` |
-| `1.6` | 17 | `master` | `7.5.3-rc10-j17` |
+| `1.6` | 17 | `master` | `7.5.3-rc11-j17` |
 
 Preview (click to enlarge):
 
@@ -229,7 +231,7 @@ Import the project as a Maven project in your IDE and run the `main` method of a
 
 ### Before you run all examples
 
-- **License:** the examples set the public evaluation license through `ExampleLicenseHelper`. Without a license, JOpt allows up to 10 elements (nodes, resources and pillars together), the public evaluation license up to 20. The extended free license comes with a free sign-up on the DNA Evolutions website (see [Extended free license](#extended-free-license)). For a larger evaluation, ask DNA Evolutions for an evaluation license (see [Larger evaluations](#larger-evaluations)). Some examples need more than the public evaluation license: the clustering examples in `advanced/clustering`, `PerformanceModeBigOptiExample` and `CustomRouteLevelOddNumberOfElementsRestrictionExample`. `ExampleLicenseHelper` uses your license file instead when it exists at `src/main/resources/license/YOUR_LICENSE.jli`.
+- **License:** the examples set the signed public evaluation license through `ExampleLicenseHelper`, which reads `src/main/resources/jopt-public-evaluation-2028.json` from the class path; it allows up to 20 elements (nodes, resources and pillars together) and is valid until 2028-12-31. Without a license, JOpt allows up to 10 elements. The extended free license comes with a free sign-up on the DNA Evolutions website (see [Extended free license](#extended-free-license)). For a larger evaluation, ask DNA Evolutions for an evaluation license (see [Larger evaluations](#larger-evaluations)). Some examples need more than the public evaluation license: the clustering examples in `advanced/clustering`, `PerformanceModeBigOptiExample` and `CustomRouteLevelOddNumberOfElementsRestrictionExample`. `ExampleLicenseHelper` uses your license file instead when it exists at `src/main/resources/license/YOUR_LICENSE.json`. The file holds a signed license, or one of the older form (deprecated).
 - **Order in `basic/io_03`:** the loaders that read `myopti.json.bz2` (`LoadOptimizationFromJsonExample`, `LoadOptimizationToFreshRunExample`, `LoadOptimizationFromJsonAndReassignNodes`, `LoadOptimizationFromJsonAndReassignPillar`) and `CreateCustomSolutionFromJSONExample` need that file in the working directory. Run `SaveOptimizationToJsonExample` first.
 - **Errors on purpose:** some examples throw an exception on purpose to show error handling: `CapacityCheckExample` and the examples in `expert/uncaughtexception`.
 
@@ -299,7 +301,7 @@ See the [official Maven documentation](https://maven.apache.org/guides/introduct
 <dependency>
   <groupId>jopt</groupId>
   <artifactId>jopt.core.pg</artifactId>
-  <version>7.5.3-rc10-j17</version>
+  <version>7.5.3-rc11-j17</version>
   <classifier>shaded</classifier>
 </dependency>
 ```
@@ -321,7 +323,7 @@ See the [official Maven documentation](https://maven.apache.org/guides/introduct
 <dependency>
   <groupId>jopt</groupId>
   <artifactId>jopt.core.pg</artifactId>
-  <version>7.5.3-rc10-j17</version>
+  <version>7.5.3-rc11-j17</version>
   <classifier>javadoc</classifier>
 </dependency>
 ```
@@ -330,8 +332,8 @@ The JavaDocs are also available online as a [browsable reference](https://www.dn
 
 ### Direct download
 
-- [Shaded JAR (7.5.3-rc10-j17)](https://repo.dna-evolutions.com/releases/jopt/jopt.core.pg/7.5.3-rc10-j17/jopt.core.pg-7.5.3-rc10-j17-shaded.jar)
-- [JavaDoc JAR (7.5.3-rc10-j17)](https://repo.dna-evolutions.com/releases/jopt/jopt.core.pg/7.5.3-rc10-j17/jopt.core.pg-7.5.3-rc10-j17-javadoc.jar)
+- [Shaded JAR (7.5.3-rc11-j17)](https://repo.dna-evolutions.com/releases/jopt/jopt.core.pg/7.5.3-rc11-j17/jopt.core.pg-7.5.3-rc11-j17-shaded.jar)
+- [JavaDoc JAR (7.5.3-rc11-j17)](https://repo.dna-evolutions.com/releases/jopt/jopt.core.pg/7.5.3-rc11-j17/jopt.core.pg-7.5.3-rc11-j17-javadoc.jar)
 - [All versions](https://repo.dna-evolutions.com/releases/jopt/jopt.core.pg/): one folder per version with its jars
 
 ### Snapshots (customers with a token)
@@ -450,7 +452,7 @@ For new .NET integrations, the recommended path is to use the [JOpt.TourOptimize
 
 ### Extended free license
 
-Get an extended free license for your evaluation. It comes with a free [sign-up](https://www.dna-evolutions.com/sign-up) on the DNA Evolutions website. After sign-in, the portal page "Extended free License" holds it in two formats: the signed format for JOpt 8.0 (Java 25) and the older format for the Java 17 builds. The `master` branch runs on Java 17 and needs the older format; that format will not be extended. The [license guide: extended free license](https://www.dna-evolutions.com/docs/learn-and-explore/feature-guides/license#free-license) gives its limits.
+Get an extended free license for your evaluation. It comes with a free [sign-up](https://www.dna-evolutions.com/sign-up) on the DNA Evolutions website. After sign-in, the portal page "Extended free License" holds it in two formats. The signed format works with JOpt 8.0 (Java 25) and, from core 7.5.3-rc11-j17 on, with Java 17; the `master` branch reads it. The older format is a deprecated fallback for older Java 17 builds only and will not be extended. The [license guide: extended free license](https://www.dna-evolutions.com/docs/learn-and-explore/feature-guides/license#free-license) gives its limits.
 
 ### Larger evaluations
 

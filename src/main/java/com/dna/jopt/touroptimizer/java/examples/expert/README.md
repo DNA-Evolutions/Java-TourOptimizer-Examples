@@ -30,7 +30,7 @@ The table below lists the packages and recommended entry points. Each package co
 
 **Option B: use the sandbox (Docker).** The repository provides a browser-based sandbox, described in the [repo-level README](https://github.com/DNA-Evolutions/Java-TourOptimizer-Examples/blob/master/README.md). The [sandbox quickstart](https://www.dna-evolutions.com/docs/getting-started/quickstart/jopt_sandboxes_quickstart) describes the sandbox images.
 
-**The license.** Without a license file, the examples use the public evaluation license through `ExampleLicenseHelper`; `ExtractBuildInfoExample` and `ReadOutDefaultPropertiesExample` run no optimization and set no license. To use your own license, save it as `src/main/resources/license/YOUR_LICENSE.jli`; [Set a license from a file](../basic/setlicense_08/SetLicense.md) explains how, and the [license guide: element limits](https://www.dna-evolutions.com/docs/learn-and-explore/feature-guides/license#free-license) lists what each license allows.
+**The license.** Without a license file, the examples use the public evaluation license through `ExampleLicenseHelper`; `ExtractBuildInfoExample` and `ReadOutDefaultPropertiesExample` run no optimization and set no license. To use your own license, save it as `src/main/resources/license/YOUR_LICENSE.json`; [Set a license from a file](../basic/setlicense_08/SetLicense.md) explains how, and the [license guide: element limits](https://www.dna-evolutions.com/docs/learn-and-explore/feature-guides/license#free-license) lists what each license allows.
 
 **Events and results.** Every example that runs an optimization subscribes to the progress, warning, status and error events of the run before it starts and waits for the result with a timeout. `UncaughtExceptionHandlingRxJavaExample` prints the progress through the overridden legacy callback method `onProgress`, which is its fault source, and the three uncaught exception examples end their runs with an exception on purpose and catch it. `ExtractBuildInfoExample` and `ReadOutDefaultPropertiesExample` run no optimization. [Recommended ways to run an optimization](../basic/recommendedimplementation_02/RecommendedImplementation.md) explains this pattern and the legacy callback methods.
 
@@ -132,4 +132,4 @@ This structure keeps the example source concise while still providing a copy-pas
 
 ---
 
-Added: 2020-06-03 (JOpt core 7.4.4) | Last updated: 2026-10-23
+Added: 2020-06-03 (JOpt core 7.4.4) | Last updated: 2026-12-10

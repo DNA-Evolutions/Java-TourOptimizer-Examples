@@ -3,10 +3,31 @@
 
 
 ## **Overview**
+- [Release Notes for Core 7.5.3-rc11-j17](#release-notes-for-core-753-rc11-j17)
 - [Release Notes for Core Release 7.5.3](#release-notes-for-core-release-7-5-3)
 - [Release Notes for Core Release 7.5.2](#release-notes-for-core-release-7-5-2)
 - [Release Notes for Core Release 7.5.1](#release-notes-for-core-release-7-5-1)
 - [General Notes](#general-notes)
+
+---
+
+
+# **Release Notes for Core 7.5.3-rc11-j17**
+
+The examples on `master` now run on release candidate **7.5.3-rc11-j17** of the JOpt core. It is the first Java 17 version that reads signed licenses, the license format of JOpt 8.0. One license file now works on both lines: on Java 25 with JOpt 8.0, and on Java 17 from this version on.
+
+---
+
+## **Major Changes**
+
+* **Signed licenses on Java 17:** core 7.5.3-rc11-j17 reads signed licenses (scheme `jopt-ed25519-v1`). Set them as JSON with `setLicenseJSON(String)` or `setLicenseJSON(File)`. If a signed and an older license are both set, the signed one decides alone.
+* **Older format deprecated:** licenses of the older form still work on Java 17, but they are deprecated and will not be extended. The deprecated setters are `setLicenceKey(String)`, `setLicense(File)`, `setLicense(ObjectInputStream)`, `setLicense(IRapotLicense)` and `startRunAsync(ObjectInputStream)`.
+* **Refused runs do not start:** when the license refuses a run, `startRunAsync()` completes exceptionally with a `LicenseRefusedException`, an `InvalidLicenceException` with the code `LICENSE_REFUSED`. `getRefusalCause()` names the cause, for example `ELEMENT_LIMIT` or `EXPIRED`. Without a license, JOpt still allows up to 10 elements.
+* **Signed public evaluation license:** `ExampleLicenseHelper` reads the signed public evaluation license from the class path and sets it with `setLicenseJSON`. It allows up to 20 elements and is valid until 2028-12-31. The constant with the evaluation license of the older form is gone.
+* **Your own license:** save it as `src/main/resources/license/YOUR_LICENSE.json`. `ExampleLicenseHelper` and `SetLicenseExample` use it when the file exists, and Git ignores it. A `YOUR_LICENSE.jli` from an earlier version can simply be renamed.
+* **RESTful pages:** a payload for TourOptimizer runs locally as it is, because the core of this branch reads its signed license. The pages now end with the usual footer and use plain ASCII.
+
+For the details see the [README](https://github.com/DNA-Evolutions/Java-TourOptimizer-Examples/blob/master/README.md#java-17-or-java-25) and the [CHANGELOG.md](https://github.com/DNA-Evolutions/Java-TourOptimizer-Examples/blob/master/CHANGELOG.md).
 
 ---
 

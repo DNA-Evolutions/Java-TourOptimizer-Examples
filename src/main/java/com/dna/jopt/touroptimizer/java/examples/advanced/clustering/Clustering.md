@@ -140,22 +140,29 @@ Each run writes the same file, so keep a copy of it before you generate another 
 
 ### Without a full license
 
-With the public evaluation license, each of the three classes ended with exit code 1 after a few seconds in two test runs, with the same messages both times.
+With the public evaluation license, each of the three classes ends with exit code 1 after a few seconds. The license refuses the run before it starts.
 
-- **Element count:** the last status event before the error starts with `StatusEvent(STATUS_INFO, Execeed number of elemens. Allowed vs. actual:` and continues with two numbers: the number of elements that the license allows, and the number of elements of the example, 74 for the two city-to-city examples and 1050 for `ClusteringInnerCityExample`.
-- **License error:** JOpt then logs the license error with this exception, and the example prints it once more in the error event `UNCAUGHT_EXCEPTION_IN_OPTIMIZATION`:
+- **Element count:** the last status event names the cause, the number of elements of the example and the number that the license allows. For `ClusteringCityToCityExample` it reads:
 
   ```text
-  com.dna.jopt.framework.exception.caught.InvalidLicenceException: The provided license data is not valid or no license is available. Please provide a valid license.
+  StatusEvent(STATUS_INFO, ELEMENT_LIMIT: Run refused by the license: 74 elements, the license allows 20.)
   ```
 
+  `ClusteringCityToCityKeepClustersForOptimizationExample` has 74 elements as well, and `ClusteringInnerCityExample` has 1050.
+- **License error:** JOpt logs the same message as an error, and the example prints the error event `LICENSE_REFUSED` (here for `ClusteringCityToCityExample`):
+
+  ```text
+  ErrorEvent(LICENSE_REFUSED, com.dna.jopt.framework.exception.caught.LicenseRefusedException: ELEMENT_LIMIT: Run refused by the license: 74 elements, the license allows 20.)
+  ```
+
+  `LicenseRefusedException` is an `InvalidLicenceException`, and its `getRefusalCause()` returns `ELEMENT_LIMIT`.
 - **End of the run:** the wait in `startAndPresentResult` ends with an `ExecutionException` whose cause is the license error above, and `main` ends with it:
 
   ```text
-  Exception in thread "main" java.util.concurrent.ExecutionException: com.dna.jopt.framework.exception.caught.InvalidLicenceException: The provided license data is not valid or no license is available. Please provide a valid license.
+  Exception in thread "main" java.util.concurrent.ExecutionException: com.dna.jopt.framework.exception.caught.LicenseRefusedException: ELEMENT_LIMIT: Run refused by the license: 74 elements, the license allows 20.
   ```
 
-  The stack trace that follows has a `Caused by:` line with `InvalidLicenceException`. The run prints no result and writes no KML file.
+  The stack trace that follows has a `Caused by:` line with `LicenseRefusedException`. The run prints no result and writes no KML file.
 
 The clustering construction feature guide shows figures of construction results for phyllotaxis data of its own, with 40 resources, and for city-to-city data across Germany; the guide made its city-to-city figure with an earlier version of `SmartConstructionAlgo`.
 
@@ -300,7 +307,7 @@ Why:
 ## Practical notes for running the examples
 
 ### License requirement
-These examples contain more elements than the public evaluation license in `ExampleLicenseHelper` allows (see the [license guide: element limits](https://www.dna-evolutions.com/docs/learn-and-explore/feature-guides/license#free-license)). Therefore a **full license is required** (the source files explicitly warn about this). For an evaluation, check the limits of the [extended free license](https://www.dna-evolutions.com/docs/learn-and-explore/feature-guides/license#free-license) (on this branch its older format for the Java 17 builds), which comes with a free [sign-up](https://www.dna-evolutions.com/sign-up) on the DNA Evolutions website; for more elements, DNA Evolutions issues a larger evaluation license on request ([contact](https://www.dna-evolutions.com/contact)).
+These examples contain more elements than the public evaluation license in `ExampleLicenseHelper` allows (see the [license guide: element limits](https://www.dna-evolutions.com/docs/learn-and-explore/feature-guides/license#free-license)). Therefore a **full license is required** (the source files explicitly warn about this). For an evaluation, check the limits of the [extended free license](https://www.dna-evolutions.com/docs/learn-and-explore/feature-guides/license#free-license) (its signed format, which this branch reads from core 7.5.3-rc11-j17 on; the older format is a deprecated fallback for older Java 17 builds only), which comes with a free [sign-up](https://www.dna-evolutions.com/sign-up) on the DNA Evolutions website; for more elements, DNA Evolutions issues a larger evaluation license on request ([contact](https://www.dna-evolutions.com/contact)).
 
 ### Output artifacts
 All examples export KML files to the working directory.  
@@ -345,7 +352,7 @@ If you want a single clear demonstration for customers, start with the KML outpu
 
 ## Run it
 
-1. Put your own full license file where `ExampleLicenseHelper` looks for it, `src/main/resources/license/YOUR_LICENSE.jli`. [Set a license from a file](../../basic/setlicense_08/SetLicense.md) shows how the examples read it, and the [license guide: element limits](https://www.dna-evolutions.com/docs/learn-and-explore/feature-guides/license#free-license) lists what each license allows.
+1. Put your own full license file where `ExampleLicenseHelper` looks for it, `src/main/resources/license/YOUR_LICENSE.json`. [Set a license from a file](../../basic/setlicense_08/SetLicense.md) shows how the examples read it, and the [license guide: element limits](https://www.dna-evolutions.com/docs/learn-and-explore/feature-guides/license#free-license) lists what each license allows.
 2. Run the `main(String[] args)` method of one of the three classes from your IDE, with the repository imported as a Maven project. You need a JDK in the version that the examples pom sets.
 3. Open the KML file in the working directory.
 

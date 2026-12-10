@@ -23,7 +23,7 @@ The number in each package name (`firstoptimization_01` to `setlicense_08`) indi
 
 **Option B: use the sandbox (Docker).** If you want to avoid local Java/Maven/IDE setup, the repository provides a browser-based sandbox described in the [repo-level README](https://github.com/DNA-Evolutions/Java-TourOptimizer-Examples/blob/master/README.md). The [sandbox quickstart](https://www.dna-evolutions.com/docs/getting-started/quickstart/jopt_sandboxes_quickstart) describes the sandbox images.
 
-**The license.** Without a license file, the examples use the public evaluation license through `ExampleLicenseHelper`. To use your own license, save it as `src/main/resources/license/YOUR_LICENSE.jli`; [Set a license from a file](setlicense_08/SetLicense.md) explains how, and the [license guide: element limits](https://www.dna-evolutions.com/docs/learn-and-explore/feature-guides/license#free-license) lists what each license allows.
+**The license.** Without a license file, the examples use the public evaluation license through `ExampleLicenseHelper`. To use your own license, save it as `src/main/resources/license/YOUR_LICENSE.json`; [Set a license from a file](setlicense_08/SetLicense.md) explains how, and the [license guide: element limits](https://www.dna-evolutions.com/docs/learn-and-explore/feature-guides/license#free-license) lists what each license allows.
 
 **The order in `io_03`.** `LoadOptimizationFromJsonExample`, `LoadOptimizationToFreshRunExample`, `LoadOptimizationFromJsonAndReassignNodes` and `LoadOptimizationFromJsonAndReassignPillar` read the file `myopti.json.bz2`, which `SaveOptimizationToJsonExample` writes. Run that example first.
 
