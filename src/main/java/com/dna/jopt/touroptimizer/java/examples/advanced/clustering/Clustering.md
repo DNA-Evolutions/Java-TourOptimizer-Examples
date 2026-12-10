@@ -300,7 +300,7 @@ Why:
 ## Practical notes for running the examples
 
 ### License requirement
-These examples contain more nodes and more resources than the public evaluation license in `ExampleLicenseHelper` and the extended free license allow (see the [license guide: element limits](https://www.dna-evolutions.com/docs/learn-and-explore/feature-guides/license#free-license)). Therefore a **full license is required** (the source files explicitly warn about this).
+These examples contain more elements than the public evaluation license in `ExampleLicenseHelper` allows (see the [license guide: element limits](https://www.dna-evolutions.com/docs/learn-and-explore/feature-guides/license#free-license)). Therefore a **full license is required** (the source files explicitly warn about this); for an evaluation, DNA Evolutions issues a larger evaluation license on request ([contact](https://www.dna-evolutions.com/contact)).
 
 ### Output artifacts
 All examples export KML files to the working directory.  

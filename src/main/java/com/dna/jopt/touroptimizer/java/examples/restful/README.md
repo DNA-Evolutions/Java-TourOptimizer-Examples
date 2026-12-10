@@ -1,4 +1,4 @@
-# RESTful Examples (Java) — JOpt TourOptimizer
+# RESTful Examples (Java) for JOpt TourOptimizer
 
 The **RESTful** examples package demonstrates how to bridge the **JOpt Java SDK** with the **JOpt.TourOptimizer REST API**.  
 These examples are the connecting layer between two worlds: **Java-based problem modeling** and **REST-based optimization execution**.
@@ -36,8 +36,8 @@ Each section has its own README. This README focuses on the **RESTful** package.
 
 JOpt.TourOptimizer is available both as a **Java library** (SDK) and as a **containerized REST service**. The RESTful examples package focuses on the interoperability between these two modes:
 
-- **Serialize Java → JSON**: take a problem built with the Java SDK and convert it into a REST-compatible JSON payload — ready to be submitted to any running TourOptimizer REST endpoint.
-- **Deserialize JSON → local run**: take a REST JSON payload (produced by the SDK, the Swagger UI, or an external client) and execute it locally using the Java core library — no REST server needed.
+- **Serialize Java → JSON**: take a problem built with the Java SDK and convert it into a REST-compatible JSON payload, ready to be submitted to any running TourOptimizer REST endpoint.
+- **Deserialize JSON → local run**: take a REST JSON payload (produced by the SDK, the Swagger UI, or an external client) and execute it locally using the Java core library. No REST server is needed.
 
 These patterns are valuable in real projects for debugging, hybrid architectures, integration testing, and warm-start optimization workflows.
 
@@ -56,14 +56,14 @@ docker run -d --rm --name jopt-touroptimizer \
 
 Once running, the Swagger UI is available at:
 
-```
+```text
 http://localhost:8081/swagger-ui/index.html
 ```
 
 <img src="https://www.dna-evolutions.com/images/docs/home/swagger.png" style="width: clamp(300px, 70%, 1200px)"
 title="Swagger Endpoint UI" alt="Swagger Endpoint UI">
 
-*Swagger Endpoint UI — paste any JSON produced by the `createinput` examples here to run a manual test.*
+*Swagger Endpoint UI: paste any JSON produced by the `createinput` examples here to run a manual test.*
 
 The JSON produced by the `createinput` examples in this package is a `RestOptimization` payload. TourOptimizer 2.1.0 accepts it at the following REST endpoints:
 
@@ -72,7 +72,7 @@ The JSON produced by the `createinput` examples in this package is a `RestOptimi
 | `POST /api/v1/runs` | Start a synchronous run and get a `runId`; `GET /api/v1/runs/{runId}/result` returns the result. The `timeOut` of the payload may not exceed `DNA_SYNC_RUN_TIME_MAX` (default `PT1H`). |
 | `POST /api/v1/jobs` | Queue a job and get a `jobId`; `GET /api/v1/jobs/{jobId}/result` returns the result. Needs the header `X-Tenant-Id` and a server with a database (`DNA_DATABASE_ACTIVE=true`). |
 
-> **Docker networking note:** If you run a REST client *inside* a sandbox container and the TourOptimizer REST server runs on your host, use `http://host.docker.internal:8081` — not `http://localhost:8081`.
+> **Docker networking note:** If you run a REST client *inside* a sandbox container and the TourOptimizer REST server runs on your host, use `http://host.docker.internal:8081`, not `http://localhost:8081`.
 
 For full server documentation, deployment guides (Linux, Windows, macOS, Kubernetes, Terraform), and Fire & Forget mode, see:
 - [TourOptimizer REST Server docs](https://www.dna-evolutions.com/docs/touroptimizer/overview)
@@ -91,12 +91,12 @@ docker run -it -d --name jopt-java-sandbox \
   dnaevolutions/jopt_example_server:1.6
 ```
 
-Open `http://localhost:8042` in your browser and log in with password `jopt`. The full repository is available inside the browser IDE — run any `*Example.java` with a `main(...)` method directly.
+Open `http://localhost:8042` in your browser and log in with password `jopt`. The full repository is available inside the browser IDE: run any `*Example.java` with a `main(...)` method directly.
 
 <img src="https://www.dna-evolutions.com/images/docs/home/coderserver.png" style="width: clamp(300px, 70%, 1200px)"
 title="CodeServer Sandbox UI" alt="CodeServer Sandbox UI">
 
-*CodeServer Sandbox — run Java examples directly in the browser, no local tooling required.*
+*CodeServer Sandbox: run Java examples directly in the browser, no local tooling required.*
 
 > **Resource recommendation:** allocate at least 2–4 GB RAM and 2 CPU cores to the sandbox container for a smooth experience.
 
@@ -110,7 +110,7 @@ For the full sandbox guide including REST-client sandboxes (Java, Python, C#) an
 
 The `restful` package contains two sub-packages:
 
-```
+```text
 restful/
 ├── createinput/     ← Java optimization → REST-compatible JSON
 │   ├── CreateRestTourOptimizerInputWithoutSolutionExample.java
@@ -121,7 +121,7 @@ restful/
     └── JSONInputProvider.java
 ```
 
-The two sub-packages represent **opposite directions** of the same serialization bridge — together they form a complete **round-trip** from Java model to JSON and back.
+The two sub-packages represent **opposite directions** of the same serialization bridge. Together they form a complete **round-trip** from Java model to JSON and back.
 
 ---
 
@@ -131,7 +131,7 @@ The two sub-packages represent **opposite directions** of the same serialization
 
 **Companion doc:** [`CreateRestTourOptimizerInput.md`](https://github.com/DNA-Evolutions/Java-TourOptimizer-Examples/blob/master/src/main/java/com/dna/jopt/touroptimizer/java/examples/restful/createinput/CreateRestTourOptimizerInput.md)
 
-This sub-package answers the question: *"I have an optimization problem built in Java — how do I turn it into a JSON payload the REST server can accept?"*
+This sub-package answers the question: *"I have an optimization problem built in Java. How do I turn it into a JSON payload the REST server can accept?"*
 
 ### Examples
 
@@ -180,7 +180,7 @@ The `timeOut` value is embedded in the JSON payload and is used by the REST serv
 
 **Companion doc:** [`ReadRestJsonConfigAndRun.md`](https://github.com/DNA-Evolutions/Java-TourOptimizer-Examples/blob/master/src/main/java/com/dna/jopt/touroptimizer/java/examples/restful/readinput/ReadRestJsonConfigAndRun.md)
 
-This sub-package answers the question: *"I have a REST JSON payload — how do I run it locally using the Java core library?"*
+This sub-package answers the question: *"I have a REST JSON payload. How do I run it locally using the Java core library?"*
 
 ### Examples
 
@@ -191,7 +191,7 @@ Deserializes a REST JSON payload into a `RestOptimization`, converts it to an `O
 - you want to make **targeted modifications** to a received config before re-running (e.g., override the timeout, change the run identifier, strip a stale solution).
 
 #### `JSONInputProvider`
-A utility class holding a **hardcoded, self-contained JSON payload** as a static constant. It mirrors the same seven-city problem (Koeln, Essen, Dueren, Nuernberg, Heilbronn, Wuppertal, Aachen) and single resource ("Jack from Aachen") used in the `createinput` examples — making the two sub-packages directly comparable. It requires no external files and makes `ReadJsonConfigAndRunExample` runnable with zero setup.
+A utility class holding a **hardcoded, self-contained JSON payload** as a static constant. It mirrors the same seven-city problem (Koeln, Essen, Dueren, Nuernberg, Heilbronn, Wuppertal, Aachen) and single resource ("Jack from Aachen") used in the `createinput` examples, which makes the two sub-packages directly comparable. It requires no external files and makes `ReadJsonConfigAndRunExample` runnable with zero setup.
 
 ### Core pattern
 
@@ -216,7 +216,7 @@ OptimizationConfig<JSONConfig> result =
 System.out.println(JSONOptimization.asJSON(result, true));
 ```
 
-> **Important:** Always use `ConfigSerialization.objectMapper()` — not a plain `new ObjectMapper()`. The JOpt-preconfigured mapper has all necessary type resolvers for the polymorphic node/resource/condition hierarchy. A plain mapper will fail on most real payloads.
+> **Important:** Always use `ConfigSerialization.objectMapper()`, not a plain `new ObjectMapper()`. The JOpt-preconfigured mapper has all necessary type resolvers for the polymorphic node/resource/condition hierarchy. A plain mapper will fail on most real payloads.
 
 ---
 
@@ -224,7 +224,7 @@ System.out.println(JSONOptimization.asJSON(result, true));
 
 The two sub-packages together form a complete round-trip:
 
-```
+```text
 Java IOptimization
         │
         │  JSONOptimization.fromOptization(...)
@@ -241,23 +241,23 @@ REST-compatible JSON string
 
 ### Common round-trip workflows
 
-**Workflow A — Debug a REST scenario locally**
+**Workflow A: Debug a REST scenario locally**
 1. Capture or generate the JSON payload (from `createinput` or Swagger UI).
 2. Run `ReadJsonConfigAndRunExample` with that JSON to reproduce locally. Remove `extension.keySetting` from a payload for TourOptimizer 2.1.0 first: the core version of this branch does not read the signed license and stops with an `InvalidLicenceException`.
 3. Attach a debugger and step through the run.
 
-**Workflow B — Java pre-solver + REST refinement**
+**Workflow B: Java pre-solver + REST refinement**
 1. Run `CreateRestTourOptimizerInputWithSolutionExample` to get a warm-start JSON.
 2. Submit the JSON to the REST server at `POST /api/v1/jobs` with a longer timeout.
 3. Collect the improved result.
 
-**Workflow C — Manual Swagger testing**
+**Workflow C: Manual Swagger testing**
 1. Run `CreateRestTourOptimizerInputWithoutSolutionExample` and copy the printed JSON.
 2. Open `http://localhost:8081/swagger-ui/index.html`.
 3. Paste the JSON into `POST /api/v1/runs` and execute.
 4. Enter the returned `runId` in `GET /api/v1/runs/{runId}/result` and execute.
 
-**Workflow D — Integration test fixture**
+**Workflow D: Integration test fixture**
 1. Store the JSON from `JSONInputProvider` (or a custom payload) as a test resource file.
 2. Deserialize and run it in your `@BeforeEach` / `@Test` methods.
 3. Assert on result properties (visited nodes, solution status, total distance).
@@ -266,12 +266,12 @@ REST-compatible JSON string
 
 ## Running the examples
 
-### Option A — Run from your IDE (recommended)
+### Option A: Run from your IDE (recommended)
 1. Import the repository as a Maven project.
 2. Navigate to `restful/createinput/` or `restful/readinput/`.
 3. Run the `main(...)` method of any `*Example.java`.
 
-### Option B — Use the Java SDK sandbox (Docker)
+### Option B: Use the Java SDK sandbox (Docker)
 
 ```bash
 docker run -it -d --name jopt-java-sandbox \
@@ -280,9 +280,9 @@ docker run -it -d --name jopt-java-sandbox \
   dnaevolutions/jopt_example_server:1.6
 ```
 
-Open `http://localhost:8042` — password: `jopt`.
+Open `http://localhost:8042` (password: `jopt`).
 
-### Option C — Use the Java REST client sandbox (Docker)
+### Option C: Use the Java REST client sandbox (Docker)
 
 For examples that connect to a TourOptimizer REST endpoint:
 
@@ -293,7 +293,7 @@ docker run -it -d --name jopt-rest-examples \
   dnaevolutions/jopt_rest_example_server:latest
 ```
 
-Open `http://localhost:8043` — password: `joptrest`.  
+Open `http://localhost:8043` (password: `joptrest`).  
 You will also need the TourOptimizer REST backend running (see [The REST server (backend)](#the-rest-server-backend)).
 
 ---
@@ -304,10 +304,10 @@ You will also need the TourOptimizer REST backend running (see [The REST server 
 - [TourOptimizer REST Server docs](https://www.dna-evolutions.com/docs/touroptimizer/overview)
 - [REST Clients for TourOptimizer](https://www.dna-evolutions.com/docs/touroptimizer/api-and-clients)
 - [Docker REST TourOptimizer repository](https://github.com/DNA-Evolutions/Docker-REST-TourOptimizer)
-- [Swagger / OpenAPI schema](https://swagger.dna-evolutions.com/v3/api-docs/OptimizeConfig)
+- [API and clients: the OpenAPI schema](https://www.dna-evolutions.com/docs/touroptimizer/api-and-clients#the-openapi-schema)
 
 ### Companion docs (this package)
-- [`CreateRestTourOptimizerInput.md`](https://github.com/DNA-Evolutions/Java-TourOptimizer-Examples/blob/master/src/main/java/com/dna/jopt/touroptimizer/java/examples/restful/createinput/CreateRestTourOptimizerInput.md) — detailed guide for `createinput`
+- [`CreateRestTourOptimizerInput.md`](https://github.com/DNA-Evolutions/Java-TourOptimizer-Examples/blob/master/src/main/java/com/dna/jopt/touroptimizer/java/examples/restful/createinput/CreateRestTourOptimizerInput.md): detailed guide for `createinput`
 - [`ReadRestJsonConfigAndRun.md`](https://github.com/DNA-Evolutions/Java-TourOptimizer-Examples/blob/master/src/main/java/com/dna/jopt/touroptimizer/java/examples/restful/readinput/ReadRestJsonConfigAndRun.md): detailed guide for `readinput`
 
 ### REST client repositories
@@ -322,13 +322,13 @@ You will also need the TourOptimizer REST backend running (see [The REST server 
 
 ### Video tutorials
 - [Java SDK sandbox tutorial](https://www.youtube.com/watch?v=Jk9ONloaNlk)
-- [TourOptimizer as a service (REST) — Part 1](https://www.youtube.com/watch?v=qfJopZ86uaQ)
-- [TourOptimizer as a service (REST) — Part 2](https://www.youtube.com/watch?v=-LT1xxzrpBE)
+- [TourOptimizer as a service (REST), Part 1](https://www.youtube.com/watch?v=qfJopZ86uaQ)
+- [TourOptimizer as a service (REST), Part 2](https://www.youtube.com/watch?v=-LT1xxzrpBE)
 
 ### General
 - [Official documentation hub](https://www.dna-evolutions.com/docs/getting-started/home/introduction)
 - [License documentation](https://www.dna-evolutions.com/docs/learn-and-explore/feature-guides/license)
-- [Public JavaDocs](https://public.javadoc.dna-evolutions.com)
+- [Public JavaDocs](https://www.dna-evolutions.com/javadoc/)
 - Contact: [info@dna-evolutions.com](mailto:info@dna-evolutions.com)
 
 ---

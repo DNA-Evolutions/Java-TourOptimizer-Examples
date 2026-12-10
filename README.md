@@ -229,7 +229,7 @@ Import the project as a Maven project in your IDE and run the `main` method of a
 
 ### Before you run all examples
 
-- **License:** the examples set the public evaluation license through `ExampleLicenseHelper`. Without a license, JOpt allows up to 10 elements (nodes and resources together), the public evaluation license up to 20, and the extended free license up to 30 nodes and 7 resources; the extended free license is available with a free sign-up (see [Extended free license](#extended-free-license)). Some examples need more than the public evaluation license: the clustering examples in `advanced/clustering`, `PerformanceModeBigOptiExample` and `CustomRouteLevelOddNumberOfElementsRestrictionExample`. `ExampleLicenseHelper` uses your license file instead when it exists at `src/main/resources/license/YOUR_LICENSE.jli`.
+- **License:** the examples set the public evaluation license through `ExampleLicenseHelper`. Without a license, JOpt allows up to 10 elements (nodes, resources and pillars together), the public evaluation license up to 20. For a larger evaluation, ask DNA Evolutions for an evaluation license (see [Larger evaluations](#larger-evaluations)). Some examples need more than the public evaluation license: the clustering examples in `advanced/clustering`, `PerformanceModeBigOptiExample` and `CustomRouteLevelOddNumberOfElementsRestrictionExample`. `ExampleLicenseHelper` uses your license file instead when it exists at `src/main/resources/license/YOUR_LICENSE.jli`.
 - **Order in `basic/io_03`:** the loaders that read `myopti.json.bz2` (`LoadOptimizationFromJsonExample`, `LoadOptimizationToFreshRunExample`, `LoadOptimizationFromJsonAndReassignNodes`, `LoadOptimizationFromJsonAndReassignPillar`) and `CreateCustomSolutionFromJSONExample` need that file in the working directory. Run `SaveOptimizationToJsonExample` first.
 - **Errors on purpose:** some examples throw an exception on purpose to show error handling: `CapacityCheckExample` and the examples in `expert/uncaughtexception`.
 
@@ -448,10 +448,9 @@ For new .NET integrations, the recommended path is to use the [JOpt.TourOptimize
 - [Interactive API testing](https://www.dna-evolutions.com/api/)
 - [JavaDocs (online)](https://public.javadoc.dna-evolutions.com)
 
-### Extended free license
+### Larger evaluations
 
-Get an extended free license for customers evaluating the product. It allows up to 30 nodes and 7 resources (37 elements) and is available only with a free [sign-up](https://www.dna-evolutions.com/sign-up) on the DNA Evolutions website:  
-[DNA Evolutions Portal](https://www.dna-evolutions.com/portal) *(sign-in required)*
+For an evaluation with more elements than the public evaluation license allows, [contact DNA Evolutions](https://www.dna-evolutions.com/contact). DNA Evolutions issues larger evaluation licenses on request, by hand; no sign-up issues a license automatically. The [license guide: element limits](https://www.dna-evolutions.com/docs/learn-and-explore/feature-guides/license#free-license) lists the limits.
 
 ### Code and registry
 

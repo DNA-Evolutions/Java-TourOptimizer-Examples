@@ -1,10 +1,10 @@
-# Creating REST TourOptimizer JSON Input from a Java Optimization — JOpt TourOptimizer
+# Creating REST TourOptimizer JSON Input from a Java Optimization (JOpt TourOptimizer)
 
 This document explains how to translate a **Java-defined optimization problem** into a valid **JSON payload** for the JOpt.TourOptimizer REST API.
 
 This bridge is particularly valuable when:
 
-- **Debugging**: you build and inspect a problem in Java but want to submit it manually via the Swagger UI or a REST client.
+- **Debugging**: you build and inspect a problem in Java but want to submit it manually via the Swagger UI of your TourOptimizer server or a REST client.
 - **Hybrid production setups**: Java is used for problem construction (nodes, resources, constraints) while the actual optimization is offloaded to a containerized REST server.
 - **Snapshot seeding**: an already-optimized solution is embedded into the JSON payload so the REST server can use it as a warm start.
 
@@ -35,8 +35,8 @@ The benefits are significant in practice:
 
 - **No re-implementation**: your Java problem definition is the single source of truth. You do not have to manually construct a JSON payload or maintain two versions.
 - **Exact reproduction**: the JSON produced by these examples is fully compatible with the REST server. What you see from the Java run is exactly what the REST server will optimize.
-- **Progressive workflows**: start with a Java-local run, capture the solution, then hand it off to a REST server as a warm-start seed — without changing the problem definition.
-- **Manual debugging via Swagger**: paste the JSON output directly into the [Swagger UI](https://swagger.dna-evolutions.com/v3/api-docs/OptimizeConfig) to inspect or reproduce a specific scenario.
+- **Progressive workflows**: start with a Java-local run, capture the solution, then hand it off to a REST server as a warm-start seed, without changing the problem definition.
+- **Manual debugging via Swagger**: paste the JSON output directly into the Swagger UI of your TourOptimizer server to inspect or reproduce a specific scenario (see [API and clients: the OpenAPI schema](https://www.dna-evolutions.com/docs/touroptimizer/api-and-clients#the-openapi-schema)).
 
 ---
 
@@ -84,7 +84,7 @@ The `timeOut` value serves a dual purpose:
 
 **Class:** `CreateRestTourOptimizerInputWithoutSolutionExample`
 
-This example constructs an optimization problem, serializes it to JSON, and prints the result. No local optimization run is performed — the JSON only encodes the **problem definition**.
+This example constructs an optimization problem, serializes it to JSON, and prints the result. No local optimization run is performed. The JSON only encodes the **problem definition**.
 
 ### What it does (step by step)
 
@@ -126,12 +126,12 @@ System.out.println(json);
 ### When to use this variant
 
 - You want to submit a **new, unsolved problem** to the REST server.
-- You are generating test payloads for the Swagger UI or integration tests.
+- You are generating test payloads for the Swagger UI of your TourOptimizer server or for integration tests.
 - You want to inspect what the REST server will receive before sending a real request.
 
 ---
 
-## Example 2 — With solution (warm start)
+## Example 2: With solution (warm start)
 
 **Class:** `CreateRestTourOptimizerInputWithSolutionExample`
 
@@ -157,7 +157,7 @@ CreateRestTourOptimizerInputWithSolutionExample.addNodes(myOpti);
 CreateRestTourOptimizerInputWithSolutionExample.addResources(myOpti);
 myOpti.setOptimizationRunIdent("MyJOptRunWithSolution");
 
-// Run locally first — the solution will be embedded in the JSON
+// Run locally first: the solution will be embedded in the JSON
 CompletableFuture<IOptimizationResult> resultFuture = myOpti.startRunAsync();
 System.out.println(resultFuture.get()); // Block until done
 
@@ -197,7 +197,7 @@ The JSON produced by both examples is a `RestOptimization` payload. JOpt.TourOpt
 
 For production integrations, the recommended approach is to generate a typed client from the OpenAPI specification:
 
-- **Swagger annotation / API schema:** [https://swagger.dna-evolutions.com/v3/api-docs/OptimizeConfig](https://swagger.dna-evolutions.com/v3/api-docs/OptimizeConfig)
+- **OpenAPI schema:** [API and clients: the OpenAPI schema](https://www.dna-evolutions.com/docs/touroptimizer/api-and-clients#the-openapi-schema). The schema of each TourOptimizer release is also on [www.dna-evolutions.com/api](https://www.dna-evolutions.com/api).
 
 ---
 
@@ -208,7 +208,7 @@ For production integrations, the recommended approach is to generate a typed cli
 `JSONConfig` carries the **REST-specific metadata** that the core library itself does not have. The two most important fields are:
 
 - **`keySetting`**: wraps your JSON license key via `OptimizationKeySetting.of(licenseKey)`. The JSON carries it as `extension.keySetting.jsonLicense`; in the examples this is the signed public evaluation license as one JSON string. A TourOptimizer in trusted mode runs the payload with this license. Without one it uses the server's default license (`DNA_DEFAULT_LIC`) or refuses the request with `403 LICENSE_MISSING`. In auth mode TourOptimizer ignores it and uses the license of the tenant.
-- **`timeOut`**: passed to `JSONConfig.builder().timeOut(...)`. This duration controls the maximum time the REST server will spend optimizing. Choose a value appropriate for your scenario — the REST server honours this as a hard upper bound.
+- **`timeOut`**: passed to `JSONConfig.builder().timeOut(...)`. This duration controls the maximum time the REST server will spend optimizing. Choose a value appropriate for your scenario. The REST server honours this as a hard upper bound.
 
 ### License key
 
@@ -232,22 +232,22 @@ The `WithoutSolution` example exposes `jsonFromOptimization(IOptimization opti)`
 
 ## End-to-end workflow recipes
 
-### Recipe A — Debug via Swagger UI
+### Recipe A: Debug via Swagger UI
 
 1. Construct your problem in Java.
 2. Call `jsonFromOptimization(myOpti)` (from `CreateRestTourOptimizerInputWithoutSolutionExample`).
 3. Copy the printed JSON.
-4. Open [https://touroptimizer.dna-evolutions.com](https://touroptimizer.dna-evolutions.com) or your local Swagger UI.
+4. Open the Swagger UI of your TourOptimizer server (see [API and clients: the OpenAPI schema](https://www.dna-evolutions.com/docs/touroptimizer/api-and-clients#the-openapi-schema)).
 5. Paste into `POST /api/v1/runs` and execute.
 6. Enter the returned `runId` in `GET /api/v1/runs/{runId}/result` and execute.
 
-### Recipe B — Java pre-solver → REST refinement
+### Recipe B: Java pre-solver → REST refinement
 
 1. Run the optimization locally using `CreateRestTourOptimizerInputWithSolutionExample`.
 2. Capture the printed JSON (which contains the local solution).
 3. Submit to the REST server at `POST /api/v1/jobs` with a longer timeout to continue improving (or at `POST /api/v1/runs` while the timeout stays within the limit for synchronous runs).
 
-### Recipe C — CI/CD integration test fixture
+### Recipe C: CI/CD integration test fixture
 
 1. Use `jsonFromOptimization(myOpti)` in a test setup method to produce a deterministic JSON payload.
 2. Store the output as a test fixture file.
@@ -260,7 +260,7 @@ The `WithoutSolution` example exposes `jsonFromOptimization(IOptimization opti)`
 ### REST TourOptimizer
 - [REST TourOptimizer documentation](https://www.dna-evolutions.com/docs/touroptimizer/overview)
 - [Docker REST TourOptimizer repository](https://github.com/DNA-Evolutions/Docker-REST-TourOptimizer)
-- [Swagger / OpenAPI schema](https://swagger.dna-evolutions.com/v3/api-docs)
+- [API and clients: the OpenAPI schema](https://www.dna-evolutions.com/docs/touroptimizer/api-and-clients#the-openapi-schema)
 
 ### REST Clients
 - [Java REST Client Examples](https://github.com/DNA-Evolutions/Java-REST-Client-Examples)

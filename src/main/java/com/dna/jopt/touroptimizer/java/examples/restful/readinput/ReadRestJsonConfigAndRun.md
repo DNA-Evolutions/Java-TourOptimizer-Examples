@@ -1,6 +1,6 @@
-# Reading a REST JSON Config and Running It Locally — JOpt TourOptimizer
+# Reading a REST JSON Config and Running It Locally (JOpt TourOptimizer)
 
-This document explains how to take a **REST-compatible JSON payload** — as produced by the JOpt.TourOptimizer REST server or by the Java serialization bridge — and execute it **locally** using the JOpt core library.
+This document explains how to take a **REST-compatible JSON payload** (as produced by the JOpt.TourOptimizer REST server or by the Java serialization bridge) and execute it **locally** using the JOpt core library.
 
 This is the complement to the [create REST input examples](https://www.dna-evolutions.com/docs/learn-and-explore/rest-examples/createresttouroptimizerinput): where those examples convert a Java optimization into JSON, this example takes JSON and runs it as a local optimization.
 
@@ -40,7 +40,7 @@ The JOpt.TourOptimizer REST server accepts a JSON payload and returns an optimiz
 
 The flow is straightforward:
 
-```
+```text
 JSON string
     → RestOptimization  (deserialization via ObjectMapper)
     → OptimizationConfig<JSONConfig>  (via opti.asConfig())
@@ -77,7 +77,7 @@ The example uses the embedded constant from `JSONInputProvider`:
 String myInput = JSONInputProvider.JSON_INOUT_WITHOUT_SOLUTION;
 ```
 
-In practice, replace this with a string loaded from a file, database, message queue, or HTTP response body — any source that provides a valid JOpt REST JSON payload.
+In practice, replace this with a string loaded from a file, database, message queue, or HTTP response body (any source that provides a valid JOpt REST JSON payload).
 
 ---
 
@@ -113,7 +113,7 @@ attachToObservables(myOpti);
 
 `ExampleLicenseHelper.setLicense(myOpti)` sets the public evaluation license before the run starts, see [The public license key](#the-public-license-key).
 
-Attaching to observables is optional but strongly recommended — it gives you visibility into the run as it progresses:
+Attaching to observables is optional but strongly recommended. It gives you visibility into the run as it progresses:
 
 ```java
 private static void attachToObservables(IOptimization opti) {
@@ -135,7 +135,7 @@ OptimizationConfig<JSONConfig> config = opti.asConfig();
 config = dummyModify(config);
 ```
 
-`asConfig()` extracts the immutable config from the `RestOptimization` wrapper. From this point, the config is a standard `OptimizationConfig<JSONConfig>` object that can be inspected and — because it is immutable — modified only by creating a new copy with updated fields:
+`asConfig()` extracts the immutable config from the `RestOptimization` wrapper. From this point, the config is a standard `OptimizationConfig<JSONConfig>` object that can be inspected and (because it is immutable) modified only by creating a new copy with updated fields:
 
 ```java
 public static OptimizationConfig<JSONConfig> dummyModify(OptimizationConfig<JSONConfig> config) {
@@ -176,7 +176,7 @@ System.out.println(JSONOptimization.asJSON(result, true));
 
 ## The JSONInputProvider: embedded test payload
 
-`JSONInputProvider` is a utility class that holds a **hardcoded JSON string** representing a complete, self-contained optimization input. It mirrors the same seven-city problem (Koeln, Essen, Dueren, Nuernberg, Heilbronn, Wuppertal, Aachen) and one resource ("Jack from Aachen") used in the `CreateRest*` examples — making the two example families directly comparable.
+`JSONInputProvider` is a utility class that holds a **hardcoded JSON string** representing a complete, self-contained optimization input. It mirrors the same seven-city problem (Koeln, Essen, Dueren, Nuernberg, Heilbronn, Wuppertal, Aachen) and one resource ("Jack from Aachen") used in the `CreateRest*` examples, which makes the two example families directly comparable.
 
 The constant is named `JSON_INOUT_WITHOUT_SOLUTION`, reflecting that the payload carries the problem definition only (no pre-existing solution). The embedded status field confirms this:
 
@@ -187,7 +187,7 @@ The constant is named `JSON_INOUT_WITHOUT_SOLUTION`, reflecting that the payload
 }
 ```
 
-Using an embedded constant makes the example **self-contained and runnable with zero setup** — no files, no REST server, no external dependencies. For production code, replace this constant with your own JSON source.
+Using an embedded constant makes the example **self-contained and runnable with zero setup**: no files, no REST server, no external dependencies. For production code, replace this constant with your own JSON source.
 
 ---
 
@@ -280,19 +280,19 @@ A payload that the `createinput` examples build for TourOptimizer 2.1.0 carries 
 
 ## End-to-end workflow recipes
 
-### Recipe A — Local round-trip test
+### Recipe A: Local round-trip test
 
 1. Run `CreateRestTourOptimizerInputWithoutSolutionExample` and copy the printed JSON.
 2. Remove `extension.keySetting` (see [The public license key](#the-public-license-key)), then paste it into `JSONInputProvider` as a new constant (or load from a file).
 3. Run `ReadJsonConfigAndRunExample` with that JSON to verify the local result matches expectations.
 
-### Recipe B — Debug a failed REST server run
+### Recipe B: Debug a failed REST server run
 
 1. Capture the JSON payload that was sent to the REST server (from your client code or Swagger UI).
 2. Pass it as `myInput` in `ReadJsonConfigAndRunExample`.
 3. Attach a debugger and step through the local run to identify the issue.
 
-### Recipe C — Modify and re-run
+### Recipe C: Modify and re-run
 
 1. Deserialize a stored JSON payload via `jsonToRestOptimization(...)`.
 2. Call `opti.asConfig()` to get the immutable config.
@@ -300,12 +300,12 @@ A payload that the `createinput` examples build for TourOptimizer 2.1.0 carries 
 4. Run via `startAsynchConfigFuture(config, Optional.empty())`.
 5. Serialize the result back to JSON with `JSONOptimization.asJSON(result, true)` for storage or forwarding.
 
-### Recipe D — Integration test fixture
+### Recipe D: Integration test fixture
 
 1. Store `JSONInputProvider.JSON_INOUT_WITHOUT_SOLUTION` (or a variant) as a `.json` test resource file.
 2. Load it in your test `@BeforeEach` or `@BeforeAll` using `Files.readString(...)`.
 3. Deserialize and run as shown in this example.
-4. Assert on the returned `result` — solution status, number of visited nodes, total distance, etc.
+4. Assert on the returned `result`: solution status, number of visited nodes, total distance, etc.
 
 ---
 
@@ -314,7 +314,7 @@ A payload that the `createinput` examples build for TourOptimizer 2.1.0 carries 
 ### REST TourOptimizer
 - [REST TourOptimizer documentation](https://www.dna-evolutions.com/docs/touroptimizer/overview)
 - [Docker REST TourOptimizer repository](https://github.com/DNA-Evolutions/Docker-REST-TourOptimizer)
-- [Swagger / OpenAPI schema](https://swagger.dna-evolutions.com/v3/api-docs)
+- [API and clients: the OpenAPI schema](https://www.dna-evolutions.com/docs/touroptimizer/api-and-clients#the-openapi-schema)
 
 ### Related examples
 - [Create REST JSON input (without solution)](https://github.com/DNA-Evolutions/Java-TourOptimizer-Examples/blob/master/src/main/java/com/dna/jopt/touroptimizer/java/examples/restful/createinput/CreateRestTourOptimizerInputWithoutSolutionExample.java)
