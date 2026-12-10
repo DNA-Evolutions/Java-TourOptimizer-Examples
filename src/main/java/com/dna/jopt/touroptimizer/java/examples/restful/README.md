@@ -88,7 +88,7 @@ If you want to run these examples in a **browser-based IDE** without any local J
 docker run -it -d --name jopt-java-sandbox \
   -p 127.0.0.1:8042:8080 \
   -v "$PWD/:/home/coder/project" \
-  dnaevolutions/jopt_example_server:latest
+  dnaevolutions/jopt_example_server:1.6
 ```
 
 Open `http://localhost:8042` in your browser and log in with password `jopt`. The full repository is available inside the browser IDE — run any `*Example.java` with a `main(...)` method directly.
@@ -277,7 +277,7 @@ REST-compatible JSON string
 docker run -it -d --name jopt-java-sandbox \
   -p 127.0.0.1:8042:8080 \
   -v "$PWD/:/home/coder/project" \
-  dnaevolutions/jopt_example_server:latest
+  dnaevolutions/jopt_example_server:1.6
 ```
 
 Open `http://localhost:8042` — password: `jopt`.
