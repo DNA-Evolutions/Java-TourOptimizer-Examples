@@ -165,10 +165,10 @@ The sandbox is a browser-based IDE ([code-server](https://github.com/cdr/code-se
 
 **Docker Hub:** [`dnaevolutions/jopt_example_server`](https://hub.docker.com/r/dnaevolutions/jopt_example_server) in two versions:
 
-| Tag | Java | Branch it clones |
-|---|---|---|
-| `2.0-j25` | 25 | `j25` |
-| `latest` (also `1.6`) | 17 | `master` |
+| Tag | Java | Branch it clones | JOpt core |
+|---|---|---|---|
+| `latest` (also `2.0-j25`) | 25 | `j25` | `8.0.0-rc4-j25` |
+| `1.6` | 17 | `master` | `7.5.3-rc10-j17` |
 
 Preview (click to enlarge):
 
@@ -177,17 +177,31 @@ title="JOpt Example Sandbox" alt="JOpt Example Sandbox"></a>
 
 ### Start the sandbox
 
+Start one of the two versions. Both use port 8042, so only one can run at a time.
+
+Java 25:
+
 ```bash
 docker run -it -d \
   --name jopt-examples \
   -p 127.0.0.1:8042:8080 \
   -v "$PWD/:/home/coder/project" \
-  dnaevolutions/jopt_example_server:2.0-j25
+  dnaevolutions/jopt_example_server:latest
 ```
 
-For Java 17, use the tag `latest`.
+Java 17:
 
-The `-v` flag mounts your current directory into the container so your changes survive restarts. On the first launch the examples (branch `j25`) are cloned automatically. On subsequent launches the existing files are preserved.
+```bash
+docker run -it -d \
+  --name jopt-examples-j17 \
+  -p 127.0.0.1:8042:8080 \
+  -v "$PWD/:/home/coder/project" \
+  dnaevolutions/jopt_example_server:1.6
+```
+
+The `-v` flag mounts your current directory into the container so your changes survive restarts. On the first launch the sandbox clones the branch of its tag (`j25` for `latest`, `master` for `1.6`). On subsequent launches the existing files are preserved.
+
+Use a separate folder for each version, because the sandbox skips the clone when the folder already holds the examples.
 
 ### Open the sandbox
 
