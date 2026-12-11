@@ -203,6 +203,8 @@ docker run -it -d \
 
 The `-v` flag mounts your current directory into the container so your changes survive restarts. On the first launch the sandbox clones the branch of its tag (`j25` for `latest`, `master` for `1.6`). On subsequent launches the existing files are preserved.
 
+In Git Bash on Windows, put `MSYS_NO_PATHCONV=1` in front of the command (`MSYS_NO_PATHCONV=1 docker run -it -d ...`). Without it, Git Bash rewrites the container path of the `-v` mount and the mount fails.
+
 Use a separate folder for each version, because the sandbox skips the clone when the folder already holds the examples.
 
 ### Open the sandbox
